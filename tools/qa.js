@@ -16,8 +16,8 @@ const MAX_SIZES = 4; // erlaubte Schriftgrößen (ohne Icons und Eingabefelder)
     p.on('pageerror', e => errs.push(e.message));
     p.on('requestfailed', r => errs.push('Laden fehlgeschlagen: ' + r.url()));
     await p.goto(FILE, { waitUntil: 'networkidle' });
-    await p.evaluate(() => document.querySelectorAll('.fade').forEach(e => e.classList.add('in')));
-    await p.waitForTimeout(700);
+    await p.evaluate(() => document.querySelectorAll('.fade, .sec-head').forEach(e => e.classList.add('in')));
+    await p.waitForTimeout(1500);
     const r = await p.evaluate((MAX) => {
       const vw = window.innerWidth;
       const out = { overflowX: document.documentElement.scrollWidth - vw, outside: [], clipped: [], smallTargets: [], smallInputs: [], fonts: [], sizes: [] };
@@ -71,8 +71,14 @@ const MAX_SIZES = 4; // erlaubte Schriftgrößen (ohne Icons und Eingabefelder)
   await p.fill('#f-name', 'Test'); await p.fill('#f-contact', 'test@example.org'); await p.fill('#f-msg', 'Podest');
   await p.tap('#form button[type=submit]'); await p.waitForTimeout(300);
   t.formSent = await p.$eval('#form', e => e.classList.contains('sent'));
+  // Bewegung reduzieren: alles sofort sichtbar, keine Animation
+  const rctx = await b.newContext({ ...devices['iPhone 13'], reducedMotion: 'reduce' });
+  const rp = await rctx.newPage();
+  await rp.goto(FILE, { waitUntil: 'networkidle' });
+  t.reducedMotionVisible = await rp.evaluate(() => [...document.querySelectorAll('.fade, .hero-card')].every(e => getComputedStyle(e).opacity === '1' && getComputedStyle(e).animationName === 'none'));
+  await rctx.close();
   report.interaction = t;
-  const okI = t.focusOnLoad === 'BODY' && t.noBottomBar && t.activeAtTop === null && t.menuStaysOnTop && t.activeAtProjects === 'projekte' && t.tapKontaktScrolls && t.activeAfterTap === 'kontakt' && t.formSent;
+  const okI = t.focusOnLoad === 'BODY' && t.noBottomBar && t.activeAtTop === null && t.menuStaysOnTop && t.activeAtProjects === 'projekte' && t.tapKontaktScrolls && t.activeAfterTap === 'kontakt' && t.formSent && t.reducedMotionVisible;
   if (!okI) failed = true;
 
   await b.close();

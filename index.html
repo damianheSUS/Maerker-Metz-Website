@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F5F6F8">
+<meta name="theme-color" content="#F7F5F1">
 <meta name="robots" content="noindex, nofollow">
 <title>Märker &amp; Metz – Schreinerei in Velbert</title>
 <meta name="description" content="Möbel nach Maß aus Velbert: Küchen, Einbaumöbel, Laden- und Gastronomiebau sowie Kita-Einrichtungen.">
 <link rel="icon" href="img/logo96.webp">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/uicons/uicons-mm.css">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
@@ -20,12 +21,18 @@
   --t-l:1.0625rem; /* 17px: Abschnittstitel */
   --t-xl:clamp(1.75rem,1.35rem + 1.6vw,2.375rem); /* 28–38px: nur die Überschrift oben */
 
-  --bg:#F5F6F8; --card:#FFFFFF; --soft:#F0F3F6;
-  --blue:#1E436A; --blue-2:#28568A;
-  --text:#17202A; --muted:#687381; --line:#E6E9ED;
-  --shadow:0 0 0 1px rgba(16,24,40,.035),0 1px 2px rgba(16,24,40,.04),0 6px 16px -8px rgba(16,24,40,.10);
-  /* Akzentfarbe: sparsam für Icons, aktive Menülinie und kleine Details */
-  --acc:#A07F3C; --acc-soft:#F5EFE2; /* Messing */
+  /* Warmes Papierweiß, Blau aus dem Logo, Messing als Akzent */
+  --bg:#F7F5F1; --card:#FFFFFF; --soft:#F0ECE5;
+  --blue:#1E436A; --blue-2:#28568A; --navy:#17344F;
+  --text:#1A2330; --muted:#6F6A62; --line:#E8E3DA;
+  --acc:#A07F3C; --acc-soft:#F4ECDC; --acc-light:#D6B774;
+  /* Schatten leicht ins Logoblau getönt */
+  --shadow:0 0 0 1px rgba(60,48,30,.045),0 1px 2px rgba(23,52,79,.05),0 8px 20px -10px rgba(23,52,79,.16);
+  --shadow-up:0 0 0 1px rgba(60,48,30,.045),0 2px 4px rgba(23,52,79,.05),0 18px 34px -14px rgba(23,52,79,.26);
+  --brand:linear-gradient(140deg,#2A5A8E 0%,#1E436A 46%,#17344F 100%);
+  /* Wasserzeichen: Silhouette des Originallogos (Eckpunkte aus logo.jpg) */
+  --mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 790.5 555.0'%3E%3Cpolygon points='7.0,0.0 87.0,0.0 217.0,287.0 95.4,287.0'/%3E%3Cpolygon points='91.0,0.0 328.4,0.0 240.0,287.0 221.0,287.0'/%3E%3Cpolygon points='99.5,291.0 234.0,291.0 324.0,555.0 0.0,555.0'/%3E%3Cpolygon points='463.2,1.0 545.0,1.0 659.0,282.0 557.6,282.0'/%3E%3Cpolygon points='549.0,1.0 785.4,1.0 695.1,282.0 663.0,282.0'/%3E%3Cpolygon points='557.3,286.0 695.7,286.0 790.5,555.0 462.5,555.0'/%3E%3C/svg%3E");
+  --ease:cubic-bezier(.2,.7,.2,1);
   --r:14px; --r-s:10px; --r-xs:8px;
   --pad:16px; --gap:10px; --sec:36px;
   --bar:52px; --sub:44px;
@@ -55,29 +62,39 @@ p{text-wrap:pretty}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
 .ic{width:30px;height:30px;flex:none;border-radius:var(--r-xs);background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
 .ic .fi{font-size:15px}
+/* Fotos sitzen in einem Rahmen, damit sie beim Einblenden "einrasten" können */
+.ph{overflow:hidden;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover}
+
+/* Anrisslinie: das Markenzeichen in Messing (wie ein Anriss auf dem Werkstück) */
+.scribe,.sec-head h2::after{display:block;width:24px;height:2px;border-radius:2px;background:var(--acc);transform-origin:left center}
+.sec-head h2::after{content:"";margin-top:7px}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-s);border:1px solid transparent;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .08s}
-.btn:active{transform:scale(.98)}
-.btn-blue{background:var(--blue);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-s);border:1px solid transparent;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .12s var(--ease),box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 6px 14px -8px rgba(23,52,79,.6)}
 .btn-blue:hover{background:var(--blue-2)}
-.btn-line{background:var(--card);border-color:var(--line);color:var(--text)}
-.btn-line:hover{border-color:#CFD5DC}
+.btn-white{background:#fff;color:var(--blue);box-shadow:0 6px 16px -8px rgba(8,20,34,.55)}
+.btn-white:hover{background:#FBF8F2}
+.btn-glass{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#fff}
+.btn-glass:hover{background:rgba(255,255,255,.15)}
 
 /* Kopfzeile */
-.top{position:sticky;top:0;z-index:50;background:rgba(245,246,248,.9);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);transition:box-shadow .2s}
+.top{position:sticky;top:0;z-index:50;background:rgba(247,245,241,.88);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);transition:box-shadow .2s}
 .top.scrolled{box-shadow:0 1px 0 var(--line)}
 .top .bar{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:9px;min-height:44px;flex:none;font-weight:650;letter-spacing:-.015em}
 .brand img{width:28px;height:28px;border-radius:7px}
 .nav{display:none}
-.nav a,.subnav a{min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:500;color:var(--muted);transition:color .15s}
+.nav a,.subnav a{min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:500;color:var(--muted);transition:color .2s}
 .nav a{padding:0 14px}
 .nav a:hover,.subnav a:hover{color:var(--text)}
 .nav a[aria-current="true"],.subnav a[aria-current="true"]{color:var(--text)}
-/* aktiver Bereich: feine Linie in der Akzentfarbe */
+/* aktiver Bereich: Anrisslinie zieht sich auf */
 .nav a span,.subnav a span{position:relative;padding:3px 0}
-.nav a[aria-current="true"] span::after,.subnav a[aria-current="true"] span::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:var(--acc)}
+.nav a span::after,.subnav a span::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
+.nav a[aria-current="true"] span::after,.subnav a[aria-current="true"] span::after{transform:none}
 .subnav{display:grid;grid-template-columns:repeat(3,1fr);height:var(--sub)}
 .call{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--blue);flex:none;font-weight:600}
 .call .fi{font-size:18px}
@@ -92,33 +109,41 @@ p{text-wrap:pretty}
 
 /* Abschnitte */
 section.wrap{padding-top:var(--sec)}
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px;min-height:44px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;min-height:44px}
 .sec-head a{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;min-height:44px;min-width:44px;font-size:var(--t-s);font-weight:600;color:var(--blue);flex:none}
-.sec-head a .fi{font-size:14px}
+.sec-head a .fi{font-size:14px;transition:transform .2s var(--ease)}
+.lead{margin:-4px 0 14px;max-width:34em}
 
-/* Start */
+/* Start: Foto mit Markenkarte im Logoblau */
 .wrap.hero{padding-top:12px}
-.hero{display:grid;gap:20px}
-.hero-img{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:var(--soft);box-shadow:var(--shadow)}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.hero-text{display:grid;gap:10px;align-content:center}
-.hero-text::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--acc);margin-bottom:6px}
-.hero-text p{max-width:30em}
+.hero{display:grid}
+.hero-img{border-radius:var(--r);aspect-ratio:16/10;box-shadow:var(--shadow)}
+.hero-img img{object-position:50% 70%}
+.hero-card{position:relative;z-index:1;overflow:hidden;margin:-36px 10px 0;padding:20px 18px 18px;border-radius:var(--r);background:var(--brand);color:#fff;display:grid;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(23,52,79,.12),0 22px 40px -20px rgba(23,52,79,.65)}
+.hero-card::before,.foot::before,.portrait::before{content:"";position:absolute;aspect-ratio:790/555;-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;pointer-events:none}
+.hero-card::before{width:72%;right:-18%;bottom:-24%;background:#fff;opacity:.07}
+.hero-card::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 80% at 100% 0%,rgba(214,183,116,.24),transparent 60%);pointer-events:none}
+.hero-card > *{position:relative;z-index:1}
+.hero-card .scribe{background:var(--acc-light);margin-bottom:2px}
+.hero-card p{color:rgba(255,255,255,.78);max-width:30em}
+.hero-card :focus-visible{outline-color:#fff}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.actions .btn{flex:1 1 140px}
+.actions .btn{flex:1 1 128px}
 @media (min-width:760px){
   .wrap.hero{padding-top:36px}
-  .hero{grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .hero-img{order:2;aspect-ratio:4/3}
+  .hero{grid-template-columns:repeat(12,1fr);align-items:center}
+  .hero-img{grid-column:5/13;grid-row:1;aspect-ratio:4/3}
   .hero-img img{object-position:50% 60%}
+  .hero-card{grid-column:1/7;grid-row:1;margin:0;padding:32px 30px 30px;gap:12px}
   .actions .btn{flex:0 0 auto}
 }
+@media (min-width:1024px){.hero-card{padding:40px 38px 36px}}
 
 /* Leistungen */
 .two{display:grid;gap:var(--gap)}
 @media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
 .area{overflow:hidden;display:flex;flex-direction:column}
-.area > img{width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--soft)}
+.area > .ph{aspect-ratio:2/1}
 .area-body{position:relative;padding:14px 16px 16px;display:grid;gap:12px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
 @media (max-width:359px){.feat{grid-template-columns:1fr}}
@@ -129,27 +154,35 @@ section.wrap{padding-top:var(--sec)}
 .row{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:56px}
 .row + .row{box-shadow:0 -1px 0 var(--line)}
 .row .txt{flex:1;display:grid;gap:1px}
-.row .go{color:#A7B0BA;font-size:14px;flex:none}
+.row .go{color:#B3ACA2;font-size:14px;flex:none;transition:transform .2s var(--ease),color .2s}
 a.row{transition:background .15s}
-a.row:hover{background:#FAFBFC}
+a.row:hover{background:#FBFAF7}
 .row .thumb{width:44px;height:44px;border-radius:var(--r-xs);object-fit:cover;flex:none;background:var(--soft)}
 @media (min-width:760px){
   .steps{display:grid;grid-template-columns:repeat(3,1fr);padding:0}
   .steps .row{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
   .steps .row + .row{box-shadow:-1px 0 0 var(--line)}
 }
-.team{display:flex;align-items:center;gap:12px;padding:12px 14px}
-.team .txt{display:grid;gap:1px}
-.av{display:flex;flex:none}
-.av span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--blue);font-size:var(--t-s);font-weight:650;border:2px solid var(--card);box-shadow:0 0 0 1px var(--acc)}
-.av span + span{margin-left:-6px}
 
 /* Projekte */
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 @media (min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}}
 .gallery figure{display:grid;gap:6px}
-.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-s);background:var(--soft)}
+.gallery .ph{aspect-ratio:4/3;border-radius:var(--r-s);box-shadow:0 0 0 1px rgba(60,48,30,.04)}
 .gallery figcaption{font-size:var(--t-s);line-height:1.4;color:var(--muted);padding:0 1px}
+
+/* Über uns: zwei Menschen statt Firmentext */
+.people{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.person{padding:6px;display:grid;align-content:start;gap:2px}
+.portrait{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:var(--r-s);background:linear-gradient(165deg,#F3EFE8,#E7E0D4);display:grid;place-items:center}
+.portrait::before{width:78%;left:11%;top:50%;transform:translateY(-50%);background:var(--blue);opacity:.07}
+.portrait span{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--blue);font-size:var(--t-l);font-weight:600;letter-spacing:.02em;box-shadow:0 0 0 1px var(--acc),0 6px 14px -8px rgba(23,52,79,.4)}
+.person figcaption{padding:10px 8px 8px;display:grid;gap:2px}
+.person .quote{margin-top:6px;color:var(--text)}
+@media (min-width:760px){
+  .person{grid-template-columns:148px 1fr;align-items:center;gap:6px}
+  .person figcaption{padding:8px 14px}
+}
 
 /* Kontakt */
 .contact{display:grid;gap:var(--gap);align-items:start}
@@ -160,32 +193,68 @@ form.card{padding:16px;display:grid;gap:12px}
 .field input,.field textarea{width:100%;font-size:16px;line-height:1.45;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);transition:border-color .15s,background .15s,box-shadow .15s;appearance:none}
 .field textarea{min-height:100px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(30,67,106,.10)}
-.attach{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--r-s);border:1px dashed #CBD2DA;color:var(--muted);font-size:var(--t-s);cursor:pointer}
-.attach .fi{color:var(--blue)}
+.attach{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--r-s);border:1px dashed #D3CBBF;color:var(--muted);font-size:var(--t-s);cursor:pointer}
+.attach .fi{color:var(--acc)}
 .attach input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .attach:focus-within{outline:2px solid var(--blue-2);outline-offset:2px}
 form .btn{width:100%}
 @media (min-width:960px){form .btn{width:auto;justify-self:start}}
 .note a{text-decoration:underline;text-underline-offset:2px}
 .done{display:none;justify-items:center;text-align:center;gap:8px;padding:20px 8px}
-.done .ic{width:40px;height:40px;border-radius:50%}
+.done .ic{width:44px;height:44px;border-radius:50%}
 form.sent > :not(.done){display:none}
 form.sent .done{display:grid}
 
-/* Fußzeile */
-footer{padding:var(--sec) 0 calc(20px + env(safe-area-inset-bottom))}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;color:var(--muted);font-size:var(--t-s)}
-footer .wrap::before{content:"";flex-basis:100%;height:1px;background:var(--line);margin-bottom:8px}
-footer nav{display:flex;flex-wrap:wrap;gap:0 16px}
-footer nav a{min-height:44px;display:inline-flex;align-items:center}
-footer nav a:hover{color:var(--text)}
+/* Fußzeile im Logoblau mit Wasserzeichen */
+.foot{position:relative;overflow:hidden;margin-top:var(--sec);border-radius:18px 18px 0 0;background:var(--brand);color:rgba(255,255,255,.72);font-size:var(--t-s)}
+.foot::before{width:min(78%,520px);right:-12%;bottom:-30%;background:#fff;opacity:.06}
+.foot .wrap{position:relative;display:grid;gap:14px;padding-top:28px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.foot-brand{display:grid;gap:4px}
+.foot-brand strong{color:#fff;font-size:var(--t-m);font-weight:650;letter-spacing:-.015em}
+.foot-brand .scribe{background:var(--acc-light);margin-top:6px}
+.foot-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;border-top:1px solid rgba(255,255,255,.12);padding-top:4px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 16px}
+.foot nav a{min-height:44px;display:inline-flex;align-items:center;transition:color .15s}
+.foot nav a:hover{color:#fff}
+.foot :focus-visible{outline-color:#fff}
 
-/* sanftes Einblenden */
-.js .fade{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+/* Bewegung: ruhig, kurz und mit Bedeutung */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:.0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}100%{transform:none}}
+.js .hero-img img{animation:settle 1.4s var(--ease) both}
+.js .hero-card{animation:rise .8s var(--ease) .12s both}
+.js .hero-card .scribe{animation:draw .8s var(--ease) .6s both}
+.js .hero-card h1{animation:rise .7s var(--ease) .26s both}
+.js .hero-card p{animation:rise .7s var(--ease) .36s both}
+.js .hero-card .actions{animation:rise .7s var(--ease) .46s both}
+/* beim Scrollen: Karten heben sich, Fotos rasten ein, Anrisslinien ziehen sich auf */
+.js .fade{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js .fade.in{opacity:1;transform:none}
+.js .fade .ph img{transform:scale(1.06);transition:transform 1.2s var(--ease)}
+.js .fade.in .ph img{transform:none}
+.js .gallery figure:nth-child(2n),.js .people .person:nth-child(2){transition-delay:.08s}
+@media (min-width:760px){
+  .js .gallery figure:nth-child(2n){transition-delay:0s}
+  .js .gallery figure:nth-child(3n+2){transition-delay:.08s}
+  .js .gallery figure:nth-child(3n){transition-delay:.16s}
+}
+.js .sec-head h2::after{transform:scaleX(0);transition:transform .9s var(--ease) .12s}
+.js .sec-head.in h2::after{transform:none}
+form.sent .done .ic{animation:pop .5s var(--ease) both}
+/* Hover nur mit Maus, nicht auf dem Handy */
+@media (hover:hover){
+  .card.area,.person{transition:opacity .6s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
+  .card.area.in:hover,.person.in:hover{transform:translateY(-3px);box-shadow:var(--shadow-up)}
+  .js .gallery figure.in:hover .ph img{transform:scale(1.035);transition-duration:.6s}
+  a.row:hover .go{transform:translateX(2px);color:var(--acc)}
+  .sec-head a:hover .fi{transform:translateX(2px)}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .fade{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .fade,.js .fade .ph img,.js .sec-head h2::after{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -210,13 +279,14 @@ footer nav a:hover{color:var(--text)}
 
 <main>
   <section id="start" data-tab="start" class="wrap hero">
-    <div class="hero-img"><img src="img/hero.webp" alt="Podestlandschaft mit Rutsche in einem hellen Kita-Gruppenraum" width="1040" height="1200"></div>
-    <div class="hero-text">
+    <div class="hero-img ph"><img src="img/hero.webp" alt="Podestlandschaft mit Rutsche in einem hellen Kita-Gruppenraum" width="1040" height="1200" fetchpriority="high"></div>
+    <div class="hero-card">
+      <span class="scribe" aria-hidden="true"></span>
       <h1>Möbel nach Maß aus Velbert.</h1>
-      <p class="muted">Wir planen, bauen und montieren Möbel für Zuhause, Gewerbe und Kitas.</p>
+      <p>Wir planen, bauen und montieren Möbel für Zuhause, Gewerbe und Kitas.</p>
       <div class="actions">
-        <a class="btn btn-blue" href="tel:+4920523856"><i class="fi fi-phone-call" aria-hidden="true"></i>Anrufen</a>
-        <a class="btn btn-line" href="#kontakt"><i class="fi fi-comment" aria-hidden="true"></i>Nachricht</a>
+        <a class="btn btn-white" href="tel:+4920523856"><i class="fi fi-phone-call" aria-hidden="true"></i>Anrufen</a>
+        <a class="btn btn-glass" href="#kontakt"><i class="fi fi-comment" aria-hidden="true"></i>Nachricht</a>
       </div>
     </div>
   </section>
@@ -225,7 +295,7 @@ footer nav a:hover{color:var(--text)}
     <div class="sec-head"><h2>Leistungen</h2></div>
     <div class="two">
       <article class="card area fade">
-        <img src="img/world_innen.webp" alt="Hohe Küchenschränke aus dunklem Holz mit Einbaugeräten" width="1100" height="820" loading="lazy" decoding="async">
+        <div class="ph"><img src="img/world_innen.webp" alt="Hohe Küchenschränke aus dunklem Holz mit Einbaugeräten" width="1100" height="820" loading="lazy" decoding="async"></div>
         <div class="area-body">
           <h3>Zuhause &amp; Gewerbe</h3>
           <ul class="feat">
@@ -237,7 +307,7 @@ footer nav a:hover{color:var(--text)}
         </div>
       </article>
       <article class="card area fade">
-        <img src="img/world_kita.webp" alt="Runde Podestinseln mit blauem Bezug in einem Kindergarten" width="1100" height="820" loading="lazy" decoding="async">
+        <div class="ph"><img src="img/world_kita.webp" alt="Runde Podestinseln mit blauem Bezug in einem Kindergarten" width="1100" height="820" loading="lazy" decoding="async"></div>
         <div class="area-body">
           <h3>Kitas</h3>
           <ul class="feat">
@@ -263,20 +333,37 @@ footer nav a:hover{color:var(--text)}
   <section id="projekte" data-tab="projekte" class="wrap">
     <div class="sec-head"><h2>Projekte</h2><a href="#">Alle<i class="fi fi-angle-small-right" aria-hidden="true"></i></a></div>
     <div class="gallery">
-      <figure class="fade"><img src="img/p_theater.webp" alt="Theaterbühne mit Vorhang und Podest in einer Kita" width="760" height="570" loading="lazy" decoding="async"><figcaption>Theaterbühne, Kita</figcaption></figure>
-      <figure class="fade"><img src="img/p_gastro.webp" alt="Gastraum mit massiven Holztischen" width="760" height="570" loading="lazy" decoding="async"><figcaption>Gastraum, Restaurant</figcaption></figure>
-      <figure class="fade"><img src="img/p_treppe.webp" alt="Spielhaus mit Treppe und Schubladen im Podest" width="760" height="570" loading="lazy" decoding="async"><figcaption>Spielhaus mit Treppe</figcaption></figure>
-      <figure class="fade"><img src="img/p_wein.webp" alt="Weinregal mit Schubladenschrank in einem Restaurant" width="760" height="570" loading="lazy" decoding="async"><figcaption>Weinregal</figcaption></figure>
-      <figure class="fade"><img src="img/p_bad.webp" alt="Gelber Waschtischunterschrank mit Aufsatzbecken" width="760" height="570" loading="lazy" decoding="async"><figcaption>Waschtisch</figcaption></figure>
-      <figure class="fade"><img src="img/p_lowboard.webp" alt="Lowboard aus Massivholz mit Baumkante" width="760" height="570" loading="lazy" decoding="async"><figcaption>Lowboard, Massivholz</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_theater.webp" alt="Theaterbühne mit Vorhang und Podest in einer Kita" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Theaterbühne, Kita</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_gastro.webp" alt="Gastraum mit massiven Holztischen" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Gastraum, Restaurant</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_treppe.webp" alt="Spielhaus mit Treppe und Schubladen im Podest" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Spielhaus mit Treppe</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_wein.webp" alt="Weinregal mit Schubladenschrank in einem Restaurant" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Weinregal</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_bad.webp" alt="Gelber Waschtischunterschrank mit Aufsatzbecken" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Waschtisch</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_lowboard.webp" alt="Lowboard aus Massivholz mit Baumkante" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Lowboard, Massivholz</figcaption></figure>
     </div>
   </section>
 
   <section id="ueber-uns" data-tab="projekte" class="wrap">
     <div class="sec-head"><h2>Über uns</h2></div>
-    <div class="card team fade">
-      <span class="av" aria-hidden="true"><span>MM</span><span>CM</span></span>
-      <div class="txt"><h3>Michael Märker &amp; Claudius Metz</h3><span class="small muted">Zwei Schreiner, eine Werkstatt in Velbert. Sie sprechen immer direkt mit uns.</span></div>
+    <p class="muted lead">Zwei Schreiner, eine Werkstatt in Velbert. Sie sprechen immer direkt mit uns.</p>
+    <div class="people">
+      <!-- PLATZHALTER: Porträtfoto und Zitat von Michael Märker folgen -->
+      <figure class="card person fade">
+        <div class="portrait" aria-hidden="true"><span>MM</span></div>
+        <figcaption>
+          <h3>Michael Märker</h3>
+          <span class="small muted">Schreiner, Inhaber</span>
+          <p class="small quote">„Wir bauen nur, was wir selbst gut finden.“</p>
+        </figcaption>
+      </figure>
+      <!-- PLATZHALTER: Porträtfoto und Zitat von Claudius Metz folgen -->
+      <figure class="card person fade">
+        <div class="portrait" aria-hidden="true"><span>CM</span></div>
+        <figcaption>
+          <h3>Claudius Metz</h3>
+          <span class="small muted">Schreiner, Inhaber</span>
+          <p class="small quote">„Am schönsten ist der Moment, wenn alles passt.“</p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -291,7 +378,7 @@ footer nav a:hover{color:var(--text)}
   <section id="kontakt" data-tab="kontakt" class="wrap">
     <div class="sec-head"><h2>Kontakt</h2></div>
     <div class="contact">
-      <div class="card list">
+      <div class="card list fade">
         <a class="row" href="tel:+4920523856"><span class="ic"><i class="fi fi-phone-call" aria-hidden="true"></i></span><div class="txt"><span class="small muted">Telefon</span><h3>02052 3856</h3></div><i class="fi fi-angle-small-right go" aria-hidden="true"></i></a>
         <a class="row" href="mailto:info@maerker-metz.de"><span class="ic"><i class="fi fi-envelope" aria-hidden="true"></i></span><div class="txt"><span class="small muted">E-Mail</span><h3>info@maerker-metz.de</h3></div><i class="fi fi-angle-small-right go" aria-hidden="true"></i></a>
         <a class="row" href="https://www.openstreetmap.org/search?query=Kohlenstra%C3%9Fe%2025%2C%2042555%20Velbert" target="_blank" rel="noopener"><span class="ic"><i class="fi fi-map-marker" aria-hidden="true"></i></span><div class="txt"><span class="small muted">Werkstatt</span><h3>Kohlenstraße 25, Velbert</h3></div><i class="fi fi-angle-small-right go" aria-hidden="true"></i></a>
@@ -315,23 +402,31 @@ footer nav a:hover{color:var(--text)}
   </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <span>© 2026 Märker &amp; Metz GbR</span>
-    <nav aria-label="Rechtliches">
-      <a href="#">Impressum</a>
-      <a href="#">Datenschutz</a>
-      <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">Icons: Flaticon</a>
-    </nav>
+    <div class="foot-brand">
+      <strong>Märker &amp; Metz</strong>
+      <span>Schreinerei in Velbert</span>
+      <span class="scribe" aria-hidden="true"></span>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Märker &amp; Metz GbR</span>
+      <nav aria-label="Rechtliches">
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">Icons: Flaticon</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var d=document, root=d.documentElement; root.classList.add('js');
+  var d=document, root=d.documentElement;
   var top=d.querySelector('.top');
   var sections=[].slice.call(d.querySelectorAll('main > section[data-tab]'));
   var links=[].slice.call(d.querySelectorAll('.subnav a, .nav a'));
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Aktiven Bereich im Menü markieren */
   var current='';
@@ -347,19 +442,26 @@ footer nav a:hover{color:var(--text)}
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;spy()})}},{passive:true});
   window.addEventListener('resize',spy); spy();
 
-  /* Sanft einblenden */
+  /* Einblenden und Anrisslinien, sobald ein Bereich ins Bild kommt */
+  var targets=[].slice.call(d.querySelectorAll('.fade, .sec-head'));
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    d.querySelectorAll('.fade').forEach(function(el){io.observe(el)});
-  }else{d.querySelectorAll('.fade').forEach(function(el){el.classList.add('in')})}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -24px 0px'});
+    targets.forEach(function(el){io.observe(el)});
+  }else{targets.forEach(function(el){el.classList.add('in')})}
+
+  /* Leichte Haptik beim Tippen auf Buttons (nur wo das Gerät es kann) */
+  function buzz(p){if(!calm&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn');if(b&&b.type!=='submit')buzz(8)});
 
   /* Formular (Vorschau): kein Autofokus, Prüfung beim Senden, Danke-Hinweis */
   var form=d.getElementById('form'), files=d.getElementById('f-files'), at=d.getElementById('attachText');
   files.addEventListener('change',function(){var n=files.files.length;at.textContent=n?(n===1?'1 Foto ausgewählt':n+' Fotos ausgewählt'):'Foto hinzufügen (optional)'});
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!form.checkValidity()){form.reportValidity();return}
-    form.classList.add('sent');
+    if(!form.checkValidity()){form.reportValidity();buzz([12,60,12]);return}
+    buzz(10);
+    var show=function(){form.classList.add('sent')};
+    if(d.startViewTransition&&!calm)d.startViewTransition(show);else show();
   });
 })();
 </script>
