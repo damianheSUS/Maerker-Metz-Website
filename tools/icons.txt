@@ -1,0 +1,7 @@
+# Benutzte Flaticon-Uicons (Regular Rounded). Nach Änderungen: python3 tools/icons.py <Pfad zum npm-Paket @flaticon/flaticon-uicons>
+phone-call envelope map-marker marker arrow-small-right arrow-small-left angle-small-right angle-small-left
+home apps picture images comment comments users users-alt user ruler-combined tools hammer pencil-ruler
+oven drawer shelves shop store-alt utensils coffee glass-cheers bath bed sofa book books
+stairs cubes clothes-hanger child-head puzzle-alt school
+camera check check-circle cross-small paper-plane star quote-right calendar clock
+shopping-bag bell box-open sparkles shield-check leaf document link-alt share
