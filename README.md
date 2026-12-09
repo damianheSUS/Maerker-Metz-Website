@@ -1,7 +1,7 @@
 # Relaunch maerker-metz.de
 
 Neues Design für die Website der Schreinerei Märker & Metz GbR, Velbert.
-Schlicht wie eine App: wenig Text, wenige Klicks, helle Flächen mit leichten Schatten. Gebaut vor allem für Handys.
+Schlicht wie eine App, aber mit eigener Marke: wenig Text, wenige Klicks, warme helle Flächen, Logoblau und Messing. Gebaut vor allem für Handys.
 
 **Vorschau:** https://damianhesus.github.io/Maerker-Metz-Website/
 (nicht für Google freigegeben: `noindex` und `robots.txt`)
@@ -16,15 +16,19 @@ Schlicht wie eine App: wenig Text, wenige Klicks, helle Flächen mit leichten Sc
 |---|---|
 | `index.html` | Startseite (HTML, CSS und JS in einer Datei) |
 | `vendor/uicons/` | Icons von Flaticon (Uicons, Stil „Regular Rounded“), nur die benutzten, als kleine Schriftdatei |
-| `img/` | Fotos (WebP), einheitlich nachbearbeitet, und das Original-Logo |
+| `img/` | Fotos (WebP), einheitlich und leicht warm nachbearbeitet, und das Original-Logo |
 | `fonts/inter.woff2` | Schrift Inter, lokal eingebunden (keine Google-Server, DSGVO) |
-| `tools/qa.js` | Automatische Prüfung: 320 bis 1440 px, nichts abgeschnitten, kein seitliches Scrollen, Tippflächen ≥ 44 px, nur Inter, höchstens 4 Schriftgrößen, keine JS-Fehler, Tab-Leiste und Formular |
+| `tools/qa.js` | Automatische Prüfung: 320 bis 1440 px, nichts abgeschnitten, kein seitliches Scrollen, Tippflächen ≥ 44 px, nur Inter, höchstens 4 Schriftgrößen, keine JS-Fehler, Menü, Formular und „Bewegung reduzieren“ |
 
 ## Gestaltungsregeln
-- Eine Schrift: Inter. Vier Größen: 13, 16, 20 px und die große Überschrift oben.
+- Eine Schrift: Inter. Vier Größen: 13, 15, 17 px und die große Überschrift oben (28–38 px).
+- Farben: warmes Papierweiß als Grund, Blau aus dem Logo für die Markenflächen (Startkarte, Fußzeile) und Aktionen, **Messing** als einziger Akzent.
+- Markenzeichen: die **Anrisslinie** in Messing (unter Überschriften, unter dem aktiven Menüpunkt, auf den blauen Flächen). Sie zieht sich auf, wenn ein Bereich ins Bild kommt.
+- Wasserzeichen: die Silhouette des Original-Logos, sehr blass, auf den blauen Flächen und in den Porträt-Platzhaltern. Sie ist aus `logo.jpg` vermessen und wird durch die Vektordatei ersetzt, sobald sie da ist.
 - Icons nur von Flaticon (Uicons Regular Rounded), keine nachgebauten Logos. Das Original-Logo nur oben links.
-- Helle Flächen, weiße Karten, leichte Schatten. Blau aus dem Logo nur für Aktionen.
-- Kurze Texte, keine Werbesprache. Auf dem Handy eine Tab-Leiste unten statt Menü.
+- Weiße Karten mit leichten, blau getönten Schatten. Fotos einheitlich und leicht warm nachbearbeitet.
+- Bewegung ruhig und mit Bedeutung: Startkarte hebt sich, Fotos rasten ein, Karten blenden beim Scrollen ein, Hover nur mit Maus, leichte Haptik auf Buttons. Mit „Bewegung reduzieren“ ist alles sofort sichtbar.
+- Kurze Texte, keine Werbesprache. Menü immer oben, keine Leiste unten.
 
 ## Icons
 Uicons by [Flaticon](https://www.flaticon.com/uicons). Die Lizenz verlangt eine Nennung, sie steht unten auf der Seite und hier. Lizenztext: `vendor/uicons/LICENSE-flaticon.txt`.
@@ -37,5 +41,7 @@ QAURL=http://localhost:8123/ node tools/qa.js
 Braucht Playwright mit Chromium.
 
 ## Nächste Schritte
+- Porträtfotos und echte Zitate von Michael Märker und Claudius Metz (im Moment Platzhalter), Fotos aus der Werkstatt
+- Logo als Vektordatei (SVG, AI, EPS oder PDF) für ein gestochen scharfes Wasserzeichen
 - Unterseiten: KiTa-Welten, Innenausbau, Projekte, Blog-Beitrag, Kontakt, Impressum, Datenschutz
 - Danach Umsetzung als WordPress-Theme. Das Theme-ZIP entsteht später automatisch aus diesem Projekt.
