@@ -18,7 +18,7 @@ Schlicht wie eine App, aber mit eigener Marke: wenig Text, wenige Klicks, warme 
 | `vendor/uicons/` | Icons von Flaticon (Uicons, Stil „Regular Rounded“), nur die benutzten, als kleine Schriftdatei |
 | `img/` | Fotos (WebP), einheitlich und leicht warm nachbearbeitet, und das Original-Logo. Titelbild in drei Größen (900, 1300, 1786 px), damit jedes Gerät die passende lädt |
 | `fonts/inter.woff2` | Schrift Inter, lokal eingebunden (keine Google-Server, DSGVO) |
-| `tools/qa.js` | Automatische Prüfung: 320 bis 1440 px, nichts abgeschnitten, kein seitliches Scrollen, Tippflächen ≥ 44 px, nur Inter, höchstens 4 Schriftgrößen, keine JS-Fehler, Menü, Formular und „Bewegung reduzieren“ |
+| `tools/qa.js` | Automatische Prüfung: 320 bis 1440 px, nichts abgeschnitten, kein seitliches Scrollen, Tippflächen ≥ 44 px, nur Inter, höchstens 4 Schriftgrößen, keine JS-Fehler, Menü, Formular, Öffnen immer ganz oben und „Bewegung reduzieren“ |
 
 ## Gestaltungsregeln
 - Eine Schrift: Inter. Vier Größen: 13, 15, 17 px und die große Überschrift oben (28–38 px).
