@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5F1">
 <meta name="robots" content="noindex, nofollow">
-<title>Märker &amp; Metz – Schreinerei in Velbert</title>
+<title>Schreinerei Märker &amp; Metz – Möbel nach Maß aus Velbert</title>
 <meta name="description" content="Möbel nach Maß aus Velbert: Küchen, Einbaumöbel, Laden- und Gastronomiebau sowie Kita-Einrichtungen.">
-<link rel="icon" href="img/logo96.webp">
+<link rel="icon" href="img/logo192.webp">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/uicons/uicons-mm.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -86,6 +86,9 @@ p{text-wrap:pretty}
 .top .bar{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:9px;min-height:44px;flex:none;font-weight:650;letter-spacing:-.015em}
 .brand img{width:28px;height:28px;border-radius:7px}
+.brand-txt{line-height:1.2}
+.brand .pre{font-weight:450}
+@media (max-width:359px){.brand .pre{display:block;font-size:var(--t-s);color:var(--muted)}}
 .nav{display:none}
 .nav a,.subnav a{min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:500;color:var(--muted);transition:color .2s}
 .nav a{padding:0 14px}
@@ -117,8 +120,8 @@ section.wrap{padding-top:var(--sec)}
 /* Start: Foto mit Markenkarte im Logoblau */
 .wrap.hero{padding-top:12px}
 .hero{display:grid}
-.hero-img{border-radius:var(--r);aspect-ratio:16/10;box-shadow:var(--shadow)}
-.hero-img img{object-position:50% 70%}
+.hero-img{border-radius:var(--r);aspect-ratio:3/2;box-shadow:var(--shadow)}
+.hero-img img{object-position:50% 50%}
 .hero-card{position:relative;z-index:1;overflow:hidden;margin:-36px 10px 0;padding:20px 18px 18px;border-radius:var(--r);background:var(--brand);color:#fff;display:grid;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(23,52,79,.12),0 22px 40px -20px rgba(23,52,79,.65)}
 .hero-card::before,.foot::before,.portrait::before{content:"";position:absolute;aspect-ratio:790/555;-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;pointer-events:none}
 .hero-card::before{width:72%;right:-18%;bottom:-24%;background:#fff;opacity:.07}
@@ -132,8 +135,7 @@ section.wrap{padding-top:var(--sec)}
 @media (min-width:760px){
   .wrap.hero{padding-top:36px}
   .hero{grid-template-columns:repeat(12,1fr);align-items:center}
-  .hero-img{grid-column:5/13;grid-row:1;aspect-ratio:4/3}
-  .hero-img img{object-position:50% 60%}
+  .hero-img{grid-column:5/13;grid-row:1}
   .hero-card{grid-column:1/7;grid-row:1;margin:0;padding:32px 30px 30px;gap:12px}
   .actions .btn{flex:0 0 auto}
 }
@@ -262,7 +264,7 @@ form.sent .done .ic{animation:pop .5s var(--ease) both}
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#start" aria-label="Märker &amp; Metz, zum Anfang"><img src="img/logo96.webp" alt="" width="28" height="28">Märker &amp; Metz</a>
+    <a class="brand" href="#start" aria-label="Schreinerei Märker &amp; Metz, zum Anfang"><img src="img/logo192.webp" alt="" width="28" height="28"><span class="brand-txt"><span class="pre">Schreinerei</span> Märker &amp; Metz</span></a>
     <nav class="nav" aria-label="Bereiche">
       <a href="#leistungen" data-tab="leistungen"><span>Leistungen</span></a>
       <a href="#projekte" data-tab="projekte"><span>Projekte</span></a>
@@ -279,7 +281,7 @@ form.sent .done .ic{animation:pop .5s var(--ease) both}
 
 <main>
   <section id="start" data-tab="start" class="wrap hero">
-    <div class="hero-img ph"><img src="img/hero.webp" alt="Podestlandschaft mit Rutsche in einem hellen Kita-Gruppenraum" width="1040" height="1200" fetchpriority="high"></div>
+    <div class="hero-img ph"><img src="img/hero-1300.webp" srcset="img/hero-900.webp 900w, img/hero-1300.webp 1300w, img/hero-1786.webp 1786w" sizes="(min-width:1100px) 690px, (min-width:760px) 62vw, calc(100vw - 32px)" alt="Barwand mit Weinregal und Schubladenschrank aus Holz in einem Restaurant" width="1786" height="1168" fetchpriority="high"></div>
     <div class="hero-card">
       <span class="scribe" aria-hidden="true"></span>
       <h1>Möbel nach Maß aus Velbert.</h1>
@@ -295,7 +297,7 @@ form.sent .done .ic{animation:pop .5s var(--ease) both}
     <div class="sec-head"><h2>Leistungen</h2></div>
     <div class="two">
       <article class="card area fade">
-        <div class="ph"><img src="img/world_innen.webp" alt="Hohe Küchenschränke aus dunklem Holz mit Einbaugeräten" width="1100" height="820" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="img/world_innen.webp" alt="Hohe Küchenschränke aus dunklem Holz mit Einbaugeräten" width="1400" height="700" loading="lazy" decoding="async"></div>
         <div class="area-body">
           <h3>Zuhause &amp; Gewerbe</h3>
           <ul class="feat">
@@ -307,7 +309,7 @@ form.sent .done .ic{animation:pop .5s var(--ease) both}
         </div>
       </article>
       <article class="card area fade">
-        <div class="ph"><img src="img/world_kita.webp" alt="Runde Podestinseln mit blauem Bezug in einem Kindergarten" width="1100" height="820" loading="lazy" decoding="async"></div>
+        <div class="ph"><img src="img/world_kita.webp" alt="Runde Podestinseln mit blauem Bezug in einem Kindergarten" width="1400" height="700" loading="lazy" decoding="async"></div>
         <div class="area-body">
           <h3>Kitas</h3>
           <ul class="feat">
@@ -333,12 +335,12 @@ form.sent .done .ic{animation:pop .5s var(--ease) both}
   <section id="projekte" data-tab="projekte" class="wrap">
     <div class="sec-head"><h2>Projekte</h2><a href="#">Alle<i class="fi fi-angle-small-right" aria-hidden="true"></i></a></div>
     <div class="gallery">
-      <figure class="fade"><div class="ph"><img src="img/p_theater.webp" alt="Theaterbühne mit Vorhang und Podest in einer Kita" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Theaterbühne, Kita</figcaption></figure>
-      <figure class="fade"><div class="ph"><img src="img/p_gastro.webp" alt="Gastraum mit massiven Holztischen" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Gastraum, Restaurant</figcaption></figure>
-      <figure class="fade"><div class="ph"><img src="img/p_treppe.webp" alt="Spielhaus mit Treppe und Schubladen im Podest" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Spielhaus mit Treppe</figcaption></figure>
-      <figure class="fade"><div class="ph"><img src="img/p_wein.webp" alt="Weinregal mit Schubladenschrank in einem Restaurant" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Weinregal</figcaption></figure>
-      <figure class="fade"><div class="ph"><img src="img/p_bad.webp" alt="Gelber Waschtischunterschrank mit Aufsatzbecken" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Waschtisch</figcaption></figure>
-      <figure class="fade"><div class="ph"><img src="img/p_lowboard.webp" alt="Lowboard aus Massivholz mit Baumkante" width="760" height="570" loading="lazy" decoding="async"></div><figcaption>Lowboard, Massivholz</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_theater.webp" alt="Theaterbühne mit Vorhang und Podest in einer Kita" width="900" height="675" loading="lazy" decoding="async"></div><figcaption>Theaterbühne, Kita</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_gastro.webp" alt="Gastraum mit massiven Holztischen" width="779" height="584" loading="lazy" decoding="async"></div><figcaption>Gastraum, Restaurant</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_treppe.webp" alt="Spielhaus mit Treppe und Schubladen im Podest" width="900" height="675" loading="lazy" decoding="async"></div><figcaption>Spielhaus mit Treppe</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_theke.webp" alt="Helle Theke mit beleuchteten Regalen in einem Café" width="779" height="584" loading="lazy" decoding="async"></div><figcaption>Theke, Café</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_bad.webp" alt="Gelber Waschtischunterschrank mit Aufsatzbecken" width="755" height="566" loading="lazy" decoding="async"></div><figcaption>Waschtisch</figcaption></figure>
+      <figure class="fade"><div class="ph"><img src="img/p_lowboard.webp" alt="Lowboard aus Massivholz mit Baumkante" width="779" height="584" loading="lazy" decoding="async"></div><figcaption>Lowboard, Massivholz</figcaption></figure>
     </div>
   </section>
 
@@ -405,8 +407,8 @@ form.sent .done .ic{animation:pop .5s var(--ease) both}
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand">
-      <strong>Märker &amp; Metz</strong>
-      <span>Schreinerei in Velbert</span>
+      <strong>Schreinerei Märker &amp; Metz</strong>
+      <span>Kohlenstraße 25, 42555 Velbert</span>
       <span class="scribe" aria-hidden="true"></span>
     </div>
     <div class="foot-meta">
