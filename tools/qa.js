@@ -58,21 +58,21 @@ const MAX_SIZES = 4; // erlaubte Schriftgrößen (ohne Icons und Eingabefelder)
   const p = await ctx.newPage();
   await p.goto(FILE, { waitUntil: 'networkidle' });
   const t = {};
-  const active = () => p.$eval('.tabs [aria-current="true"]', e => e.dataset.tab).catch(() => null);
+  const active = () => p.$eval('.subnav [aria-current="true"]', e => e.dataset.tab).catch(() => null);
   t.focusOnLoad = await p.evaluate(() => document.activeElement.tagName);
-  t.tabsVisible = await p.$eval('.tabs', e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().bottom <= window.innerHeight + 1);
+  t.noBottomBar = await p.evaluate(() => ![...document.querySelectorAll('body *')].some(e => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return cs.position === 'fixed' && r.bottom >= window.innerHeight - 1 && r.height > 0 && cs.display !== 'none'; }));
   t.activeAtTop = await active();
-  await p.evaluate(() => window.scrollTo({ top: document.getElementById('projekte').offsetTop - 70, behavior: 'instant' })); await p.waitForTimeout(300);
+  await p.evaluate(() => window.scrollTo({ top: document.getElementById('projekte').offsetTop - 80, behavior: 'instant' })); await p.waitForTimeout(300);
+  t.menuStaysOnTop = await p.evaluate(() => { const h = document.querySelector('.top').getBoundingClientRect(); const n = document.querySelector('.subnav').getBoundingClientRect(); return Math.abs(h.top) < 1 && n.height >= 44 && n.bottom <= h.bottom + 1; });
   t.activeAtProjects = await active();
-  await p.tap('.tabs a[data-tab="kontakt"]'); await p.waitForTimeout(1400);
-  t.tapKontaktScrolls = await p.evaluate(() => Math.abs(document.getElementById('kontakt').getBoundingClientRect().top) < 120);
+  await p.tap('.subnav a[data-tab="kontakt"]'); await p.waitForTimeout(1400);
+  t.tapKontaktScrolls = await p.evaluate(() => { const top = document.querySelector('.top').getBoundingClientRect().bottom; const k = document.getElementById('kontakt').getBoundingClientRect().top; return k >= top - 2 && k < top + 60; });
   t.activeAfterTap = await active();
-  t.lastSectionAboveTabs = await p.evaluate(() => { const f = document.getElementById('form').getBoundingClientRect(); return f.bottom; }) > 0;
   await p.fill('#f-name', 'Test'); await p.fill('#f-contact', 'test@example.org'); await p.fill('#f-msg', 'Podest');
   await p.tap('#form button[type=submit]'); await p.waitForTimeout(300);
   t.formSent = await p.$eval('#form', e => e.classList.contains('sent'));
   report.interaction = t;
-  const okI = t.focusOnLoad === 'BODY' && t.tabsVisible && t.activeAtTop === 'start' && t.activeAtProjects === 'projekte' && t.tapKontaktScrolls && t.activeAfterTap === 'kontakt' && t.formSent;
+  const okI = t.focusOnLoad === 'BODY' && t.noBottomBar && t.activeAtTop === null && t.menuStaysOnTop && t.activeAtProjects === 'projekte' && t.tapKontaktScrolls && t.activeAfterTap === 'kontakt' && t.formSent;
   if (!okI) failed = true;
 
   await b.close();
