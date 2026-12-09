@@ -3,7 +3,7 @@
 Neues Design für die Website der Schreinerei Märker & Metz GbR, Velbert.
 Hell und ruhig, angelehnt an das Original-Logo. Schrift: Inter. Gebaut vor allem für Handys.
 
-**Vorschau:** https://damianhesus.github.io/maerker-metz-website/
+**Vorschau:** https://damianhesus.github.io/Maerker-Metz-Website/
 (nicht für Google freigegeben: `noindex` und `robots.txt`)
 
 ## So läuft die Zusammenarbeit
