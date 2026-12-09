@@ -16,7 +16,7 @@ Schlicht wie eine App, aber mit eigener Marke: wenig Text, wenige Klicks, warme 
 |---|---|
 | `index.html` | Startseite (HTML, CSS und JS in einer Datei) |
 | `vendor/uicons/` | Icons von Flaticon (Uicons, Stil „Regular Rounded“), nur die benutzten, als kleine Schriftdatei |
-| `img/` | Fotos (WebP), einheitlich und leicht warm nachbearbeitet, und das Original-Logo |
+| `img/` | Fotos (WebP), einheitlich und leicht warm nachbearbeitet, und das Original-Logo. Titelbild in drei Größen (900, 1300, 1786 px), damit jedes Gerät die passende lädt |
 | `fonts/inter.woff2` | Schrift Inter, lokal eingebunden (keine Google-Server, DSGVO) |
 | `tools/qa.js` | Automatische Prüfung: 320 bis 1440 px, nichts abgeschnitten, kein seitliches Scrollen, Tippflächen ≥ 44 px, nur Inter, höchstens 4 Schriftgrößen, keine JS-Fehler, Menü, Formular und „Bewegung reduzieren“ |
 
@@ -42,6 +42,7 @@ Braucht Playwright mit Chromium.
 
 ## Nächste Schritte
 - Porträtfotos und echte Zitate von Michael Märker und Claudius Metz (im Moment Platzhalter), Fotos aus der Werkstatt
+- Barwand im Original (Kamera-Datei): das Titelbild ist im Moment aus 893 px Breite mit KI (EDSR, detailtreu) auf das Doppelte vergrößert
 - Logo als Vektordatei (SVG, AI, EPS oder PDF) für ein gestochen scharfes Wasserzeichen
 - Unterseiten: KiTa-Welten, Innenausbau, Projekte, Blog-Beitrag, Kontakt, Impressum, Datenschutz
 - Danach Umsetzung als WordPress-Theme. Das Theme-ZIP entsteht später automatisch aus diesem Projekt.
