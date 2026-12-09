@@ -68,6 +68,15 @@ const MAX_SIZES = 4; // erlaubte Schriftgrößen (ohne Icons und Eingabefelder)
   await p.tap('.subnav a[data-tab="kontakt"]'); await p.waitForTimeout(1400);
   t.tapKontaktScrolls = await p.evaluate(() => { const top = document.querySelector('.top').getBoundingClientRect().bottom; const k = document.getElementById('kontakt').getBoundingClientRect().top; return k >= top - 2 && k < top + 60; });
   t.activeAfterTap = await active();
+  t.noHashAfterTap = !new URL(p.url()).hash;
+  // Neu öffnen: immer ganz oben, auch nach Scrollen und mit #Anker in der Adresse
+  await p.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' })); await p.waitForTimeout(200);
+  await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(600);
+  t.reloadAtTop = await p.evaluate(() => Math.round(scrollY)) === 0;
+  const p2 = await ctx.newPage(); // neuer Tab mit #Anker in der Adresse
+  await p2.goto(FILE.split('#')[0] + '#kontakt', { waitUntil: 'networkidle' }); await p2.waitForTimeout(600);
+  t.anchorOpensAtTop = await p2.evaluate(() => Math.round(scrollY) === 0 && !location.hash);
+  await p2.close();
   await p.fill('#f-name', 'Test'); await p.fill('#f-contact', 'test@example.org'); await p.fill('#f-msg', 'Podest');
   await p.tap('#form button[type=submit]'); await p.waitForTimeout(300);
   t.formSent = await p.$eval('#form', e => e.classList.contains('sent'));
@@ -78,7 +87,7 @@ const MAX_SIZES = 4; // erlaubte Schriftgrößen (ohne Icons und Eingabefelder)
   t.reducedMotionVisible = await rp.evaluate(() => [...document.querySelectorAll('.fade, .hero-card')].every(e => getComputedStyle(e).opacity === '1' && getComputedStyle(e).animationName === 'none'));
   await rctx.close();
   report.interaction = t;
-  const okI = t.focusOnLoad === 'BODY' && t.noBottomBar && t.activeAtTop === null && t.menuStaysOnTop && t.activeAtProjects === 'projekte' && t.tapKontaktScrolls && t.activeAfterTap === 'kontakt' && t.formSent && t.reducedMotionVisible;
+  const okI = t.focusOnLoad === 'BODY' && t.noBottomBar && t.activeAtTop === null && t.menuStaysOnTop && t.activeAtProjects === 'projekte' && t.tapKontaktScrolls && t.activeAfterTap === 'kontakt' && t.formSent && t.reducedMotionVisible && t.noHashAfterTap && t.reloadAtTop && t.anchorOpensAtTop;
   if (!okI) failed = true;
 
   await b.close();

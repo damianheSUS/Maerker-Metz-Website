@@ -10,7 +10,13 @@
 <link rel="icon" href="img/logo192.webp">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/uicons/uicons-mm.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+(function(d,l,h){d.documentElement.classList.add('js');
+  /* Die Seite öffnet immer ganz oben: keine gemerkte Scrollposition, kein Sprung zu einem #Anker */
+  if('scrollRestoration' in h)h.scrollRestoration='manual';
+  if(l.hash&&h.replaceState)h.replaceState(null,'',l.pathname+l.search);
+})(document,location,history);
+</script>
 <style>
 @font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
@@ -450,6 +456,22 @@ form.sent .done .ic{animation:pop .5s var(--ease) both}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -24px 0px'});
     targets.forEach(function(el){io.observe(el)});
   }else{targets.forEach(function(el){el.classList.add('in')})}
+
+  /* Menü und Buttons: weich zum Bereich scrollen, ohne #Anker in der Adresse */
+  function go(id){
+    var el=id==='start'?null:d.getElementById(id);
+    var y=el?el.getBoundingClientRect().top+window.scrollY-top.offsetHeight-10:0;
+    window.scrollTo({top:Math.max(0,Math.round(y)),behavior:calm?'instant':'smooth'});
+  }
+  d.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a)return;
+    var id=a.getAttribute('href').slice(1); e.preventDefault();
+    if(id==='start'||(id&&d.getElementById(id)))go(id);
+  });
+  /* Falls ein Browser trotzdem nach unten springt: beim Laden zurück nach oben, solange noch niemand gescrollt hat */
+  var touched=false;
+  ['touchstart','wheel','keydown','pointerdown'].forEach(function(t){window.addEventListener(t,function(){touched=true},{once:true,passive:true})});
+  window.addEventListener('load',function(){if(!touched&&window.scrollY>0)window.scrollTo(0,0)});
 
   /* Leichte Haptik beim Tippen auf Buttons (nur wo das Gerät es kann) */
   function buzz(p){if(!calm&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
