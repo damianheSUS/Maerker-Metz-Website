@@ -1,0 +1,165 @@
+{
+  "_hinweis": "Projekte für Übersicht, Projektseiten, Startseite und Shop. Texte beschreiben nur, was auf den Fotos zu sehen ist. Fotos: Originale der bisherigen Website, bearbeitet mit tools/images.py.",
+  "startseite": ["theaterbuehne", "gastraum", "spielhaus-treppe", "cafe-theke", "bad-gelb", "wohnzimmer-massivholz"],
+  "projekte": [
+    {"slug": "barwand", "titel": "Barwand mit Weinregal", "art": "gewerbe", "ort": "Restaurant",
+     "text": "Offene Regale für Wein und Feinkost, darunter ein langer Schubladenschrank mit Messinggriffen. Davor Tische mit grüner Platte.",
+     "bilder": [
+       {"src": "6-2.jpg", "alt": "Barwand mit weißen Regalen voller Weinflaschen über einem Schubladenschrank aus Holz", "gross": "hero-1786.webp"},
+       {"src": "5.jpg", "alt": "Tische mit grüner Platte und Bugholzstühle im selben Restaurant"}
+     ]},
+    {"slug": "gastraum", "titel": "Gastraum mit Holztischen", "art": "gewerbe", "ort": "Restaurant",
+     "text": "Massive Tische aus Holz für einen Gastraum, teils mit weißen Gestellen.",
+     "bilder": [
+       {"src": "7-1.jpg", "alt": "Gastraum mit langen Holztischen und Stühlen"},
+       {"src": "10.jpg", "alt": "Langer Holztisch mit weißem Gestell"},
+       {"src": "11-1.jpg", "alt": "Tischplatte aus Holz mit Kerze, daneben Stühle"},
+       {"src": "17.jpg", "alt": "Holztische mit weißen Gestellen in einem hellen Gastraum"}
+     ]},
+    {"slug": "cafe-theke", "titel": "Theke für ein Café", "art": "gewerbe", "ort": "Café",
+     "text": "Eine helle Theke mit Vitrinen, offenen Regalen und Platz für die Kaffeemaschine.",
+     "bilder": [
+       {"src": "14.jpg", "alt": "Helle Theke mit beleuchteten Regalen in einem Café"},
+       {"src": "13.jpg", "alt": "Theke mit Vitrine und offenen Fächern"},
+       {"src": "12.jpg", "alt": "Café-Theke mit Kaffeemaschine und Tafel"}
+     ]},
+    {"slug": "bar-vitrinen", "titel": "Bar mit Glasvitrinen", "art": "gewerbe", "ort": "Bar",
+     "text": "Eine dunkle Bar mit beleuchteten Glasvitrinen in der Front.",
+     "bilder": [
+       {"src": "16.jpg", "alt": "Dunkle Bar mit Glasvitrinen in der Front"}
+     ]},
+    {"slug": "theke-holzplatte", "titel": "Theke mit Holzplatte", "art": "gewerbe", "ort": "Gastronomie",
+     "text": "Eine Theke mit warmer Holzplatte, dahinter Regale und Tafeln.",
+     "bilder": [
+       {"src": "9.jpg", "alt": "Theke mit Holzplatte, dahinter Regale"},
+       {"src": "8.jpg", "alt": "Holzplatte der Theke mit Blumen und Kerze"}
+     ]},
+    {"slug": "speiseraum-lounge", "titel": "Speiseraum und Lounge", "art": "gewerbe", "ort": "Einrichtung",
+     "text": "Lange Tische und Bänke aus Holz, dazu eine Sitzecke mit Polsterbänken.",
+     "bilder": [
+       {"src": "Bild-238-scaled.jpeg", "alt": "Lange Tische und Bänke aus hellem Holz in einem Speiseraum"},
+       {"src": "248-scaled.jpg", "alt": "Sitzecke mit Polsterbänken, niedrigen Tischen und bunten Hockern"}
+     ]},
+
+    {"slug": "podestlandschaft-rutsche", "titel": "Podestlandschaft mit Rutsche", "art": "kita", "ort": "Kita",
+     "text": "Podeste auf mehreren Ebenen mit Teppich und Rutsche. Viel Platz zum Spielen, Bauen und Ausruhen.",
+     "bilder": [
+       {"src": "IMG_0603-2-scaled.jpg", "alt": "Podestlandschaft mit grünem Teppich und Rutsche vor einem Fenster"},
+       {"src": "IMG_0604-2-scaled.jpg", "alt": "Rutsche an der Podestlandschaft"},
+       {"src": "IMG_0616-2-scaled.jpg", "alt": "Langes Podest mit grünem Teppich in einem Gruppenraum"}
+     ]},
+    {"slug": "podest-spielhaeuser", "titel": "Podest mit Spielhäusern", "art": "kita", "ort": "Kita",
+     "text": "Ein langes Podest mit Treppe und kleinen Spielhäusern. Darunter Fächer für Spielsachen.",
+     "bilder": [
+       {"src": "IMG_0686-2-scaled.jpg", "alt": "Langes Podest mit Spielhäusern und Treppe"},
+       {"src": "IMG_0691-1-scaled.jpg", "alt": "Spielhaus mit Treppe, darunter Fächer mit blauen Kisten"}
+     ]},
+    {"slug": "podestinseln", "titel": "Runde Podestinseln", "art": "kita", "ort": "Kita",
+     "text": "Runde und eckige Podeste in verschiedenen Höhen, mit Teppich belegt.",
+     "bilder": [
+       {"src": "IMG_0646-2-scaled.jpg", "alt": "Runde und eckige Podeste mit blauem Teppich"}
+     ]},
+    {"slug": "theaterbuehne", "titel": "Theaterbühne", "art": "kita", "ort": "Kita",
+     "text": "Eine Bühne mit Holzrahmen und Vorhang. Zum Theaterspielen, Vorlesen und Verstecken.",
+     "bilder": [
+       {"src": "IMG_0659-2-scaled.jpg", "alt": "Theaterbühne mit Holzrahmen, Vorhang und blauem Podest"},
+       {"src": "DSCF0362-2.jpg", "alt": "Bühnenrahmen aus Holz mit geschwungener Kante"}
+     ]},
+    {"slug": "spielhaeuser", "titel": "Spielhäuser", "art": "kita", "ort": "Kita",
+     "text": "Spielhäuser aus Holz mit Fenstern, Tür und Zaun.",
+     "bilder": [
+       {"src": "IMG_0674-2-scaled.jpg", "alt": "Spielhaus aus Holz mit blauem Dach"},
+       {"src": "DSCF0350-2.jpg", "alt": "Spielhaus aus Holz mit Fenster und Zaun"}
+     ]},
+    {"slug": "spielhaus-treppe", "titel": "Spielhaus mit Treppe", "art": "kita", "ort": "Kita",
+     "text": "Ein Spielhaus mit Treppe. Im Podest darunter Höhlen und große Schubladen.",
+     "bilder": [
+       {"src": "IMG_20181115_131813-1-scaled.jpg", "alt": "Spielhaus mit Treppe und Schubladen im Podest"},
+       {"src": "IMG_20181115_131841-1-scaled.jpg", "alt": "Höhlen und offene Schublade unter dem Spielhaus"}
+     ]},
+    {"slug": "garderoben", "titel": "Garderoben", "art": "kita", "ort": "Kita",
+     "text": "Garderoben mit Fächern, Haken und Bank, darüber Schränke.",
+     "bilder": [
+       {"src": "IMG_0627-2-scaled.jpg", "alt": "Garderoben mit Bänken, Fächern und Schränken darüber"},
+       {"src": "IMG_0707-1-scaled.jpg", "alt": "Garderobe mit Jacken an den Haken"}
+     ]},
+    {"slug": "organisationsmoebel", "titel": "Organisationsmöbel", "art": "kita", "ort": "Kita",
+     "text": "Schränke, Rollcontainer und ein Bücherwagen für Erzieherinnen und Erzieher. So ist Material schnell zur Hand und schnell verstaut.",
+     "bilder": [
+       {"src": "IMG_4019-1-scaled.jpg", "alt": "Bücherwagen aus Holz auf Rollen"},
+       {"src": "IMG_4029-1-scaled.jpg", "alt": "Rollschrank mit vielen Schubladen"},
+       {"src": "IMG_4043-1-scaled.jpg", "alt": "Schrank mit offenen Fächern und Tür"},
+       {"src": "IMG_4117-1-scaled.jpg", "alt": "Arbeitsplatz mit Regal und Hocker"}
+     ]},
+    {"slug": "spielmoebel", "titel": "Spielküche und Kaufladen", "art": "kita", "ort": "Kita",
+     "text": "Spielküche, Kaufladen und Motorikwand aus Holz.",
+     "bilder": [
+       {"src": "DSCF0346-2.jpg", "alt": "Spielküche aus Holz mit Herd und Spüle"},
+       {"src": "DSCF0356-1.jpg", "alt": "Kaufladen aus Holz mit Regalen"},
+       {"src": "DSCF0326-2.jpg", "alt": "Motorikwand aus Holz mit Kugelbahn"}
+     ]},
+
+    {"slug": "kueche-dunkles-holz", "titel": "Küche in dunklem Holz", "art": "zuhause", "ort": "Zuhause",
+     "text": "Hohe Schränke mit zwei Einbaubacköfen und eine Kochinsel, alles in dunklem Holz.",
+     "bilder": [
+       {"src": "IMG_0557-scaled.jpg", "alt": "Hohe Küchenschränke aus dunklem Holz mit zwei Backöfen"},
+       {"src": "IMG_0559-Kopie-scaled.jpg", "alt": "Kochinsel aus dunklem Holz mit heller Platte"}
+     ]},
+    {"slug": "kueche-helles-holz", "titel": "Küche in hellem Holz", "art": "zuhause", "ort": "Zuhause",
+     "text": "Eine Küche in warmem, hellem Holz mit Essplatz und viel Arbeitsfläche.",
+     "bilder": [
+       {"src": "1-1.jpg", "alt": "Küche in hellem Holz mit Essplatz"},
+       {"src": "6-4.jpg", "alt": "Küchenzeile mit Arbeitsplatte und Barhockern"},
+       {"src": "5-2.jpg", "alt": "Arbeitsfläche mit Licht unter den Oberschränken"}
+     ]},
+    {"slug": "bad-waschtisch", "titel": "Doppelwaschtisch mit Holzfront", "art": "zuhause", "ort": "Zuhause",
+     "text": "Doppelwaschtisch mit Schubladen aus Holz und offenen Fächern für Handtücher.",
+     "bilder": [
+       {"src": "16-1.jpg", "alt": "Doppelwaschtisch mit Holzschubladen und offenen Fächern"}
+     ]},
+    {"slug": "bad-gelb", "titel": "Waschtisch in Gelb", "art": "zuhause", "ort": "Zuhause",
+     "text": "Ein farbiger Waschtisch mit grifflosen Schubladen und Aufsatzbecken.",
+     "bilder": [
+       {"src": "15-1.jpg", "alt": "Gelber Waschtischunterschrank mit Aufsatzbecken"},
+       {"src": "17-1.jpg", "alt": "Gelber Waschtisch mit großem Spiegel"}
+     ]},
+    {"slug": "wohnzimmer-massivholz", "titel": "Lowboard und Couchtisch", "art": "zuhause", "ort": "Zuhause",
+     "text": "Lowboard und Couchtisch aus Massivholz mit natürlicher Kante.",
+     "bilder": [
+       {"src": "6-3.jpg", "alt": "Lowboard aus Massivholz mit Baumkante"},
+       {"src": "5-1.jpg", "alt": "Wohnzimmer mit Lowboard und Couchtisch aus Massivholz"},
+       {"src": "7-2.jpg", "alt": "Couchtisch aus Massivholz vor einem hellen Sofa"},
+       {"src": "8-1.jpg", "alt": "Tischbein aus Massivholz mit natürlicher Oberfläche"}
+     ]},
+    {"slug": "esstisch-massivholz", "titel": "Esstisch aus Massivholz", "art": "zuhause", "ort": "Zuhause",
+     "text": "Ein massiver Esstisch mit kräftiger Maserung.",
+     "bilder": [
+       {"src": "3-1.jpg", "alt": "Massiver Holztisch mit kräftiger Maserung"},
+       {"src": "2-1.jpg", "alt": "Esstisch aus Massivholz mit Bank"},
+       {"src": "4.jpg", "alt": "Nahaufnahme der Holzoberfläche"}
+     ]},
+    {"slug": "dachschraege", "titel": "Möbel unter der Dachschräge", "art": "zuhause", "ort": "Zuhause",
+     "text": "Niedrige Schränke und Schubladen, die genau unter die Schräge passen.",
+     "bilder": [
+       {"src": "18-1.jpg", "alt": "Niedriger Schrank aus Holz unter einer Dachschräge"},
+       {"src": "19.jpg", "alt": "Schubladen und offene Fächer unter der Dachschräge"}
+     ]},
+    {"slug": "sideboard", "titel": "Sideboard und TV-Möbel", "art": "zuhause", "ort": "Zuhause",
+     "text": "Dunkle Fronten mit einem Band aus hellem Holz.",
+     "bilder": [
+       {"src": "1.jpg", "alt": "Hohes Sideboard in Anthrazit mit Band aus hellem Holz"},
+       {"src": "2.jpg", "alt": "TV-Möbel in Schwarz und hellem Holz"}
+     ]},
+    {"slug": "buecherwand", "titel": "Bücherwand", "art": "zuhause", "ort": "Zuhause",
+     "text": "Ein Regal über die ganze Wand, unten Schubladen aus Holz.",
+     "bilder": [
+       {"src": "3.jpg", "alt": "Regal über die ganze Wand mit Schubladen aus Holz"}
+     ]},
+    {"slug": "gartenmoebel", "titel": "Gartentisch und Bänke", "art": "zuhause", "ort": "Garten",
+     "text": "Tisch und Bänke aus Holz für draußen.",
+     "bilder": [
+       {"src": "13-1.jpg", "alt": "Gartentisch und Bänke aus Holz auf einer Terrasse"},
+       {"src": "14-1.jpg", "alt": "Gartenbank und Tisch aus Holz vor Grün"}
+     ]}
+  ]
+}

@@ -1,0 +1,686 @@
+{
+"img/p/barwand-1-l.webp": [
+1400,
+916
+],
+"img/p/barwand-1-m.webp": [
+800,
+523
+],
+"img/p/barwand-1-t.webp": [
+720,
+540
+],
+"img/p/barwand-2-l.webp": [
+893,
+584
+],
+"img/p/barwand-2-m.webp": [
+800,
+523
+],
+"img/p/barwand-2-t.webp": [
+720,
+540
+],
+"img/p/gastraum-1-l.webp": [
+893,
+584
+],
+"img/p/gastraum-1-m.webp": [
+800,
+523
+],
+"img/p/gastraum-1-t.webp": [
+720,
+540
+],
+"img/p/gastraum-2-l.webp": [
+893,
+584
+],
+"img/p/gastraum-2-m.webp": [
+800,
+523
+],
+"img/p/gastraum-2-t.webp": [
+720,
+540
+],
+"img/p/gastraum-3-l.webp": [
+893,
+584
+],
+"img/p/gastraum-3-m.webp": [
+800,
+523
+],
+"img/p/gastraum-3-t.webp": [
+720,
+540
+],
+"img/p/gastraum-4-l.webp": [
+893,
+584
+],
+"img/p/gastraum-4-m.webp": [
+800,
+523
+],
+"img/p/gastraum-4-t.webp": [
+720,
+540
+],
+"img/p/cafe-theke-1-l.webp": [
+893,
+584
+],
+"img/p/cafe-theke-1-m.webp": [
+800,
+523
+],
+"img/p/cafe-theke-1-t.webp": [
+720,
+540
+],
+"img/p/cafe-theke-2-l.webp": [
+893,
+584
+],
+"img/p/cafe-theke-2-m.webp": [
+800,
+523
+],
+"img/p/cafe-theke-2-t.webp": [
+720,
+540
+],
+"img/p/cafe-theke-3-l.webp": [
+893,
+584
+],
+"img/p/cafe-theke-3-m.webp": [
+800,
+523
+],
+"img/p/cafe-theke-3-t.webp": [
+720,
+540
+],
+"img/p/bar-vitrinen-1-l.webp": [
+893,
+584
+],
+"img/p/bar-vitrinen-1-m.webp": [
+800,
+523
+],
+"img/p/bar-vitrinen-1-t.webp": [
+720,
+540
+],
+"img/p/theke-holzplatte-1-l.webp": [
+893,
+584
+],
+"img/p/theke-holzplatte-1-m.webp": [
+800,
+523
+],
+"img/p/theke-holzplatte-1-t.webp": [
+720,
+540
+],
+"img/p/theke-holzplatte-2-l.webp": [
+893,
+584
+],
+"img/p/theke-holzplatte-2-m.webp": [
+800,
+523
+],
+"img/p/theke-holzplatte-2-t.webp": [
+720,
+540
+],
+"img/p/speiseraum-lounge-1-l.webp": [
+1400,
+934
+],
+"img/p/speiseraum-lounge-1-m.webp": [
+800,
+533
+],
+"img/p/speiseraum-lounge-1-t.webp": [
+720,
+540
+],
+"img/p/speiseraum-lounge-2-l.webp": [
+1400,
+934
+],
+"img/p/speiseraum-lounge-2-m.webp": [
+800,
+533
+],
+"img/p/speiseraum-lounge-2-t.webp": [
+720,
+540
+],
+"img/p/podestlandschaft-rutsche-1-l.webp": [
+1400,
+934
+],
+"img/p/podestlandschaft-rutsche-1-m.webp": [
+800,
+533
+],
+"img/p/podestlandschaft-rutsche-1-t.webp": [
+720,
+540
+],
+"img/p/podestlandschaft-rutsche-2-l.webp": [
+934,
+1400
+],
+"img/p/podestlandschaft-rutsche-2-m.webp": [
+533,
+800
+],
+"img/p/podestlandschaft-rutsche-2-t.webp": [
+720,
+540
+],
+"img/p/podestlandschaft-rutsche-3-l.webp": [
+1400,
+934
+],
+"img/p/podestlandschaft-rutsche-3-m.webp": [
+800,
+533
+],
+"img/p/podestlandschaft-rutsche-3-t.webp": [
+720,
+540
+],
+"img/p/podest-spielhaeuser-1-l.webp": [
+1400,
+934
+],
+"img/p/podest-spielhaeuser-1-m.webp": [
+800,
+533
+],
+"img/p/podest-spielhaeuser-1-t.webp": [
+720,
+540
+],
+"img/p/podest-spielhaeuser-2-l.webp": [
+934,
+1400
+],
+"img/p/podest-spielhaeuser-2-m.webp": [
+533,
+800
+],
+"img/p/podest-spielhaeuser-2-t.webp": [
+720,
+540
+],
+"img/p/podestinseln-1-l.webp": [
+1400,
+934
+],
+"img/p/podestinseln-1-m.webp": [
+800,
+533
+],
+"img/p/podestinseln-1-t.webp": [
+720,
+540
+],
+"img/p/theaterbuehne-1-l.webp": [
+1400,
+934
+],
+"img/p/theaterbuehne-1-m.webp": [
+800,
+533
+],
+"img/p/theaterbuehne-1-t.webp": [
+720,
+540
+],
+"img/p/theaterbuehne-2-l.webp": [
+900,
+1350
+],
+"img/p/theaterbuehne-2-m.webp": [
+533,
+800
+],
+"img/p/theaterbuehne-2-t.webp": [
+720,
+540
+],
+"img/p/spielhaeuser-1-l.webp": [
+1400,
+934
+],
+"img/p/spielhaeuser-1-m.webp": [
+800,
+533
+],
+"img/p/spielhaeuser-1-t.webp": [
+720,
+540
+],
+"img/p/spielhaeuser-2-l.webp": [
+1400,
+933
+],
+"img/p/spielhaeuser-2-m.webp": [
+800,
+533
+],
+"img/p/spielhaeuser-2-t.webp": [
+720,
+540
+],
+"img/p/spielhaus-treppe-1-l.webp": [
+1400,
+1050
+],
+"img/p/spielhaus-treppe-1-m.webp": [
+800,
+600
+],
+"img/p/spielhaus-treppe-1-t.webp": [
+720,
+540
+],
+"img/p/spielhaus-treppe-2-l.webp": [
+1400,
+1050
+],
+"img/p/spielhaus-treppe-2-m.webp": [
+800,
+600
+],
+"img/p/spielhaus-treppe-2-t.webp": [
+720,
+540
+],
+"img/p/garderoben-1-l.webp": [
+1400,
+934
+],
+"img/p/garderoben-1-m.webp": [
+800,
+533
+],
+"img/p/garderoben-1-t.webp": [
+720,
+540
+],
+"img/p/garderoben-2-l.webp": [
+934,
+1400
+],
+"img/p/garderoben-2-m.webp": [
+533,
+800
+],
+"img/p/garderoben-2-t.webp": [
+720,
+540
+],
+"img/p/organisationsmoebel-1-l.webp": [
+1400,
+934
+],
+"img/p/organisationsmoebel-1-m.webp": [
+800,
+533
+],
+"img/p/organisationsmoebel-1-t.webp": [
+720,
+540
+],
+"img/p/organisationsmoebel-2-l.webp": [
+1400,
+934
+],
+"img/p/organisationsmoebel-2-m.webp": [
+800,
+533
+],
+"img/p/organisationsmoebel-2-t.webp": [
+720,
+540
+],
+"img/p/organisationsmoebel-3-l.webp": [
+1400,
+934
+],
+"img/p/organisationsmoebel-3-m.webp": [
+800,
+533
+],
+"img/p/organisationsmoebel-3-t.webp": [
+720,
+540
+],
+"img/p/organisationsmoebel-4-l.webp": [
+934,
+1400
+],
+"img/p/organisationsmoebel-4-m.webp": [
+533,
+800
+],
+"img/p/organisationsmoebel-4-t.webp": [
+720,
+540
+],
+"img/p/spielmoebel-1-l.webp": [
+1400,
+933
+],
+"img/p/spielmoebel-1-m.webp": [
+800,
+533
+],
+"img/p/spielmoebel-1-t.webp": [
+720,
+540
+],
+"img/p/spielmoebel-2-l.webp": [
+933,
+1400
+],
+"img/p/spielmoebel-2-m.webp": [
+533,
+800
+],
+"img/p/spielmoebel-2-t.webp": [
+720,
+540
+],
+"img/p/spielmoebel-3-l.webp": [
+1400,
+933
+],
+"img/p/spielmoebel-3-m.webp": [
+800,
+533
+],
+"img/p/spielmoebel-3-t.webp": [
+720,
+540
+],
+"img/p/kueche-dunkles-holz-1-l.webp": [
+1400,
+934
+],
+"img/p/kueche-dunkles-holz-1-m.webp": [
+800,
+533
+],
+"img/p/kueche-dunkles-holz-1-t.webp": [
+720,
+540
+],
+"img/p/kueche-dunkles-holz-2-l.webp": [
+1400,
+934
+],
+"img/p/kueche-dunkles-holz-2-m.webp": [
+800,
+533
+],
+"img/p/kueche-dunkles-holz-2-t.webp": [
+720,
+540
+],
+"img/p/kueche-helles-holz-1-l.webp": [
+893,
+584
+],
+"img/p/kueche-helles-holz-1-m.webp": [
+800,
+523
+],
+"img/p/kueche-helles-holz-1-t.webp": [
+720,
+540
+],
+"img/p/kueche-helles-holz-2-l.webp": [
+893,
+584
+],
+"img/p/kueche-helles-holz-2-m.webp": [
+800,
+523
+],
+"img/p/kueche-helles-holz-2-t.webp": [
+720,
+540
+],
+"img/p/kueche-helles-holz-3-l.webp": [
+893,
+584
+],
+"img/p/kueche-helles-holz-3-m.webp": [
+800,
+523
+],
+"img/p/kueche-helles-holz-3-t.webp": [
+720,
+540
+],
+"img/p/bad-waschtisch-1-l.webp": [
+893,
+584
+],
+"img/p/bad-waschtisch-1-m.webp": [
+800,
+523
+],
+"img/p/bad-waschtisch-1-t.webp": [
+720,
+540
+],
+"img/p/bad-gelb-1-l.webp": [
+800,
+566
+],
+"img/p/bad-gelb-1-m.webp": [
+800,
+566
+],
+"img/p/bad-gelb-1-t.webp": [
+720,
+540
+],
+"img/p/bad-gelb-2-l.webp": [
+893,
+584
+],
+"img/p/bad-gelb-2-m.webp": [
+800,
+523
+],
+"img/p/bad-gelb-2-t.webp": [
+720,
+540
+],
+"img/p/wohnzimmer-massivholz-1-l.webp": [
+893,
+584
+],
+"img/p/wohnzimmer-massivholz-1-m.webp": [
+800,
+523
+],
+"img/p/wohnzimmer-massivholz-1-t.webp": [
+720,
+540
+],
+"img/p/wohnzimmer-massivholz-2-l.webp": [
+893,
+584
+],
+"img/p/wohnzimmer-massivholz-2-m.webp": [
+800,
+523
+],
+"img/p/wohnzimmer-massivholz-2-t.webp": [
+720,
+540
+],
+"img/p/wohnzimmer-massivholz-3-l.webp": [
+893,
+584
+],
+"img/p/wohnzimmer-massivholz-3-m.webp": [
+800,
+523
+],
+"img/p/wohnzimmer-massivholz-3-t.webp": [
+720,
+540
+],
+"img/p/wohnzimmer-massivholz-4-l.webp": [
+893,
+584
+],
+"img/p/wohnzimmer-massivholz-4-m.webp": [
+800,
+523
+],
+"img/p/wohnzimmer-massivholz-4-t.webp": [
+720,
+540
+],
+"img/p/esstisch-massivholz-1-l.webp": [
+893,
+584
+],
+"img/p/esstisch-massivholz-1-m.webp": [
+800,
+523
+],
+"img/p/esstisch-massivholz-1-t.webp": [
+720,
+540
+],
+"img/p/esstisch-massivholz-2-l.webp": [
+893,
+584
+],
+"img/p/esstisch-massivholz-2-m.webp": [
+800,
+523
+],
+"img/p/esstisch-massivholz-2-t.webp": [
+720,
+540
+],
+"img/p/esstisch-massivholz-3-l.webp": [
+893,
+584
+],
+"img/p/esstisch-massivholz-3-m.webp": [
+800,
+523
+],
+"img/p/esstisch-massivholz-3-t.webp": [
+720,
+540
+],
+"img/p/dachschraege-1-l.webp": [
+893,
+584
+],
+"img/p/dachschraege-1-m.webp": [
+800,
+523
+],
+"img/p/dachschraege-1-t.webp": [
+720,
+540
+],
+"img/p/dachschraege-2-l.webp": [
+893,
+584
+],
+"img/p/dachschraege-2-m.webp": [
+800,
+523
+],
+"img/p/dachschraege-2-t.webp": [
+720,
+540
+],
+"img/p/sideboard-1-l.webp": [
+893,
+584
+],
+"img/p/sideboard-1-m.webp": [
+800,
+523
+],
+"img/p/sideboard-1-t.webp": [
+720,
+540
+],
+"img/p/sideboard-2-l.webp": [
+893,
+584
+],
+"img/p/sideboard-2-m.webp": [
+800,
+523
+],
+"img/p/sideboard-2-t.webp": [
+720,
+540
+],
+"img/p/buecherwand-1-l.webp": [
+893,
+584
+],
+"img/p/buecherwand-1-m.webp": [
+800,
+523
+],
+"img/p/buecherwand-1-t.webp": [
+720,
+540
+],
+"img/p/gartenmoebel-1-l.webp": [
+893,
+584
+],
+"img/p/gartenmoebel-1-m.webp": [
+800,
+523
+],
+"img/p/gartenmoebel-1-t.webp": [
+720,
+540
+],
+"img/p/gartenmoebel-2-l.webp": [
+893,
+584
+],
+"img/p/gartenmoebel-2-m.webp": [
+800,
+523
+],
+"img/p/gartenmoebel-2-t.webp": [
+720,
+540
+]
+}

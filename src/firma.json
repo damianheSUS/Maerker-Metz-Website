@@ -1,0 +1,23 @@
+{
+  "_hinweis": "Stammdaten für alle Seiten. Bewertungen nur echte, wörtlich übernommene Google-Bewertungen eintragen (mit Erlaubnis), z. B. {\"name\": \"Vorname N.\", \"sterne\": 5, \"text\": \"...\"}. Solange die Liste leer ist, erscheint der Abschnitt nicht.",
+  "name": "Schreinerei Märker & Metz",
+  "firma": "Märker & Metz GbR",
+  "inhaber": ["Michael Märker", "Claudius Metz"],
+  "telefon": "02052 3856",
+  "telefonLink": "+4920523856",
+  "email": "info@maerker-metz.de",
+  "strasse": "Kohlenstraße 25",
+  "plz": "42555",
+  "ort": "Velbert",
+  "zufahrt": "Zufahrt über Grenzweg",
+  "referenzen": [
+    "Graf Recke Stiftung",
+    "AWO Essen",
+    "Diakoniewerk Essen",
+    "Bistum Essen",
+    "Ripkens Wiesenkämper",
+    "Brauhaus Joh. Albrecht"
+  ],
+  "googleProfil": "",
+  "bewertungen": []
+}
