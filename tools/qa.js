@@ -43,7 +43,7 @@ async function layoutCheck(p) {
       if (hasText && !el.closest('.fi')) { sizes.add(cs.fontSize); fonts.add(cs.fontFamily.split(',')[0].replace(/"/g, '').trim()); }
     });
     document.querySelectorAll('a, button, .attach, .choice, .pill').forEach(el => {
-      if (!visible(el) || el.closest('p')) return;
+      if (!visible(el) || el.closest('p, .prose li')) return; // Links im Fließtext sind ausgenommen (WCAG 2.5.8)
       const r = el.getBoundingClientRect();
       if (r.height < 44 || r.width < 44) out.smallTargets.push(name(el) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
     });

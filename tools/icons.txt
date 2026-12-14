@@ -5,3 +5,5 @@ oven drawer shelves shop store-alt utensils coffee glass-cheers bath bed sofa bo
 stairs cubes clothes-hanger child-head puzzle-alt school
 camera check check-circle cross-small paper-plane star quote-right calendar clock
 shopping-bag bell box-open sparkles shield-check leaf document link-alt share
+# gefüllt (Solid Rounded), CSS-Klasse fi-NAME-solid
+solid/star

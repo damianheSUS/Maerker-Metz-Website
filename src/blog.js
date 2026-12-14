@@ -1,4 +1,4 @@
-// Blogbeiträge "Neues aus der Werkstatt" – ENTWÜRFE, bitte von Märker & Metz gegenlesen.
+// Blogbeiträge "Neues aus der Werkstatt": praktische Tipps aus der Schreinerei, ohne erfundene Zahlen oder Versprechen.
 // Bilder: Basisname aus img/p/ (ohne -t/-m/-l). Neuester Beitrag zuerst.
 module.exports = [
   {
@@ -46,6 +46,28 @@ module.exports = [
 <p>Sie planen eine Podestlandschaft? Rufen Sie uns an oder schreiben Sie uns. Gern kommen wir zu Ihnen in die Kita.</p>`
   },
   {
+    slug: 'theke-nach-mass',
+    titel: 'Theke nach Maß: worauf es in Café und Gastronomie ankommt',
+    kategorie: 'Gewerbe',
+    minuten: 3,
+    bild: 'cafe-theke-1',
+    teaser: 'Eine Theke muss gut aussehen und jeden Tag funktionieren. So wird aus Abläufen, Platz und Material eine Theke, die zu Ihrem Betrieb passt.',
+    html: `
+<p>Die Theke ist der Arbeitsplatz Ihres Teams und das Erste, was Gäste sehen. Deshalb planen wir sie nicht nur nach dem Aussehen, sondern nach den Abläufen in Ihrem Betrieb.</p>
+<h2>1. Abläufe zuerst</h2>
+<p>Wo steht die Kaffeemaschine, wo die Kasse, wo wird gespült? Kurze Wege sparen jeden Tag Zeit. Wir sprechen mit Ihnen darüber, wie bei Ihnen gearbeitet wird, und planen die Theke danach.</p>
+<h2>2. Vitrinen und Licht</h2>
+<p>Kuchen, Feinkost oder Getränke sollen gut zu sehen sein. Vitrinen und Licht in Regalen und Fächern zeigen die Ware und machen die Theke auch abends zum Blickfang.</p>
+<figure><img src="{{img:cafe-theke-2}}" alt="Theke mit Vitrine und offenen Fächern" loading="lazy" decoding="async"><figcaption>Vitrine und offene Fächer in einer Café-Theke</figcaption></figure>
+<h2>3. Oberflächen, die viel aushalten</h2>
+<p>Gläser, Tassen, Reinigungsmittel: Eine Theke wird stark beansprucht. Wir wählen Materialien und Oberflächen, die robust sind und sich leicht reinigen lassen. Eine Platte aus Holz bringt Wärme, braucht aber die passende Pflege.</p>
+<h2>4. Stauraum hinter der Theke</h2>
+<p>Hinter und unter der Theke braucht es Platz für Vorräte, Geschirr und Technik. Schubladen und Fächer nach Maß sorgen dafür, dass alles griffbereit ist und vorne Ruhe herrscht.</p>
+<h2>5. Anschlüsse und Zeitplan</h2>
+<p>Strom, Wasser und Abfluss müssen an der richtigen Stelle sein. Das stimmen wir früh mit Ihnen und den anderen Handwerkern ab. Vieles bauen wir in der Werkstatt vor, damit die Zeit vor Ort möglichst kurz bleibt.</p>
+<p>Sie planen einen Umbau oder eine Neueröffnung? Rufen Sie uns an oder schicken Sie uns eine Anfrage mit Fotos vom Raum.</p>`
+  },
+  {
     slug: 'kueche-vom-schreiner',
     titel: 'Küche vom Schreiner: so läuft es ab',
     kategorie: 'Küchen',
@@ -67,5 +89,25 @@ module.exports = [
 <p>Wir montieren die Küche bei Ihnen. Sie haben dabei feste Ansprechpartner: uns.</p>
 <h2>Was kostet eine Küche vom Schreiner?</h2>
 <p>Das hängt von Größe, Material und Geräten ab. Nach dem ersten Gespräch und dem Aufmaß wissen Sie, womit Sie rechnen können.</p>`
+  },
+  {
+    slug: 'garderoben-kita',
+    titel: 'Kita-Garderoben: Ordnung, die Kinder selbst schaffen',
+    kategorie: 'Kitas',
+    minuten: 2,
+    bild: 'garderoben-1',
+    teaser: 'Eine gute Garderobe hilft Kindern, sich selbst an- und auszuziehen, und bringt Ruhe in den Flur. Darauf achten wir bei der Planung.',
+    html: `
+<p>Morgens und mittags ist in der Garderobe am meisten los: Jacken, Mützen, Matschhosen und Hausschuhe. Eine Garderobe nach Maß bringt Ordnung in diese Minuten und hilft Kindern, selbstständig zu werden.</p>
+<h2>In Kinderhöhe</h2>
+<p>Haken, Fächer und Bank haben die richtige Höhe für die Kinder Ihrer Gruppe. So kommen sie selbst an ihre Sachen und können sich zum Anziehen in Ruhe hinsetzen.</p>
+<h2>Ein Platz für jedes Kind</h2>
+<p>Jedes Kind hat seinen eigenen Platz mit Haken, Fach und Raum für Schuhe. Ein Foto oder Symbol am Platz hilft auch den Kleinsten, ihre Sachen wiederzufinden.</p>
+<figure><img src="{{img:garderoben-2}}" alt="Garderobe mit Jacken an den Haken" loading="lazy" decoding="async"><figcaption>Jeder Platz mit Haken und Fach</figcaption></figure>
+<h2>Schränke für das Team</h2>
+<p>Über der Garderobe ist oft Platz für Schränke. Dort kann das Team Wechselkleidung, Ersatzmützen oder Material verstauen, außer Reichweite der Kinder.</p>
+<h2>Robust und leicht zu reinigen</h2>
+<p>Nasse Jacken und sandige Schuhe, jeden Tag: Oberflächen und Kanten müssen viel aushalten und sich leicht reinigen lassen. Etwas Luft zwischen den Plätzen hilft, damit nasse Sachen trocknen können.</p>
+<p>Sie möchten Ihre Garderobe erneuern? Gern kommen wir zu Ihnen in die Kita und messen aus.</p>`
   }
 ];

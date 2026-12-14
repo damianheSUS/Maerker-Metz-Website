@@ -1,8 +1,11 @@
 {
-  "_hinweis": "Stammdaten für alle Seiten. Bewertungen nur echte, wörtlich übernommene Google-Bewertungen eintragen (mit Erlaubnis), z. B. {\"name\": \"Vorname N.\", \"sterne\": 5, \"text\": \"...\"}. Solange die Liste leer ist, erscheint der Abschnitt nicht.",
+  "_hinweis": "Stammdaten für alle Seiten. googleSterne: Durchschnitt laut Google-Profil, bei Änderung hier anpassen (Stand in googleStand). Bewertungstexte nur echte, wörtlich übernommene Google-Bewertungen mit gekürztem Namen eintragen, z. B. {\"name\": \"Vorname N.\", \"sterne\": 5, \"text\": \"...\"}. Solange die Liste leer ist, erscheinen keine Texte.",
   "name": "Schreinerei Märker & Metz",
   "firma": "Märker & Metz GbR",
-  "inhaber": ["Michael Märker", "Claudius Metz"],
+  "inhaber": [
+    "Michael Märker",
+    "Claudius Metz"
+  ],
   "telefon": "02052 3856",
   "telefonLink": "+4920523856",
   "email": "info@maerker-metz.de",
@@ -18,6 +21,8 @@
     "Ripkens Wiesenkämper",
     "Brauhaus Joh. Albrecht"
   ],
-  "googleProfil": "",
-  "bewertungen": []
+  "googleProfil": "https://www.google.com/maps?cid=14609058060593483694",
+  "bewertungen": [],
+  "googleSterne": 4.5,
+  "googleStand": "Dezember 2026"
 }
