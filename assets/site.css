@@ -267,6 +267,14 @@ a.tile{min-height:44px}
 .stars{display:flex;gap:2px;color:var(--acc)}
 .stars .fi{font-size:14px}
 
+/* Google-Bewertung: Note im Messingfeld, Sterne anteilig gefüllt */
+.rating-card{margin-top:12px;max-width:26rem}
+.ic.score{width:auto;min-width:30px;padding:0 7px;font-weight:700}
+.rate{position:relative;display:inline-flex;width:max-content;justify-self:start;margin-top:3px;color:#E9E0CF;line-height:1}
+.rate > span{display:inline-flex;gap:2px;white-space:nowrap}
+.rate .on{position:absolute;inset:0 auto 0 0;width:calc(var(--v) / 5 * 100%);overflow:hidden;color:var(--acc)}
+.rate .fi{flex:none;font-size:14px}
+
 /* Blauer Abschluss: Anfrage */
 .cta{position:relative;overflow:hidden;border-radius:var(--r);background:var(--brand);color:#fff;padding:22px 18px 18px;display:grid;gap:10px;box-shadow:0 2px 6px rgba(23,52,79,.12),0 22px 40px -22px rgba(23,52,79,.6)}
 .cta::before{content:"";position:absolute;aspect-ratio:790/555;width:min(62%,360px);right:-10%;bottom:-28%;background:#fff;opacity:.07;-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat;pointer-events:none}

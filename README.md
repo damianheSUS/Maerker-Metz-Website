@@ -12,22 +12,22 @@ Schlicht wie eine App, aber mit eigener Marke: wenig Text, wenige Klicks, warme 
 3. Nach etwa einer Minute ist die Vorschau oben aktualisiert. Am Handy einfach neu laden.
 
 ## Seiten
-Start · Leistungen · Zuhause & Gewerbe (`innenausbau/`) · Kitas (`kita-welten/`) · Projekte mit Filter und 25 Projektseiten · Blog mit 3 Beiträgen · Shop („bald“) · Kontakt mit Anfrage in drei Schritten · Impressum · Datenschutz.
+Start · Leistungen · Zuhause & Gewerbe (`innenausbau/`) · Kitas (`kita-welten/`) · Projekte mit Filter und 25 Projektseiten · Blog mit 5 Beiträgen · Shop („bald“) · Kontakt mit Anfrage in drei Schritten · Impressum · Datenschutz.
 Die Adressen `innenausbau/` und `kita-welten/` sind von der bisherigen Website übernommen, damit Google-Treffer und Lesezeichen weiter funktionieren.
 
 ## Inhalt
 | Pfad | Was |
 |---|---|
-| `src/firma.json` | Stammdaten: Telefon, E-Mail, Adresse, Referenzen, Bewertungen (erscheinen erst mit echten Einträgen) |
+| `src/firma.json` | Stammdaten: Telefon, E-Mail, Adresse, Referenzen, Google-Profil mit Sternen (`googleSterne`, bei Änderung anpassen), Bewertungstexte (erscheinen erst mit echten Einträgen) |
 | `src/projekte.json` | alle Projekte mit Texten und Bildbeschreibungen, Auswahl für die Startseite |
-| `src/blog.js` | Blogbeiträge (Entwürfe, bitte gegenlesen) |
-| `src/rechtliches/` | Impressum und Datenschutz, übernommen von der bisherigen Website |
+| `src/blog.js` | Blogbeiträge: praktische Tipps, ohne erfundene Zahlen oder Versprechen |
+| `src/rechtliches/` | Impressum (nach § 5 DDG) und Datenschutzerklärung für die neue Website, Stand Dezember 2026 |
 | `tools/build.js` | baut alle Seiten aus `src/` (Node, ohne weitere Pakete) |
 | `assets/site.css`, `assets/site.js` | Aussehen und Verhalten für alle Seiten, später auch im WordPress-Theme |
 | `index.html`, `leistungen/`, `projekte/`, … | **gebaute Seiten, nicht von Hand ändern** |
 | `img/p/` | Projektfotos in drei Größen (Kachel 720 px, mittel 800 px, groß bis 1400 px), erzeugt mit `tools/images.py` |
 | `img/og.jpg` | Vorschaubild, wenn ein Link geteilt wird (WhatsApp, Facebook, …) |
-| `vendor/uicons/` | Icons von Flaticon (Uicons, Stil „Regular Rounded“), nur die benutzten (Liste: `tools/icons.txt`, bauen mit `tools/icons.py`) |
+| `vendor/uicons/` | Icons von Flaticon (Uicons, Stil „Regular Rounded“), nur die benutzten (Liste: `tools/icons.txt`, bauen mit `tools/icons.py`); gefüllte Sterne aus dem Stil „Solid Rounded“ |
 | `fonts/inter.woff2` | Schrift Inter, lokal eingebunden (keine Google-Server, DSGVO) |
 | `tools/qa.js` | automatische Prüfung aller Seiten (siehe unten) |
 
@@ -60,10 +60,9 @@ Prüft alle Seiten: die Hauptseiten in 9 Breiten von 320 bis 1440 px, Projekt- u
 
 ## Nächste Schritte
 - Porträtfotos und echte Zitate von Michael Märker und Claudius Metz (im Moment Platzhalter), Fotos aus der Werkstatt
-- Fakten für „Über uns“: seit wann, Meisterbetrieb, Größe des Teams
-- Echte Google-Bewertungen (wörtlich, mit Erlaubnis) in `src/firma.json`
-- Blogbeiträge gegenlesen
-- Impressum und Datenschutz vor dem Start rechtlich prüfen lassen (Verweise auf das TMG sind veraltet, seit Mai 2024 gilt das DDG; die EU-Plattform zur Online-Streitbeilegung gibt es seit Juli 2025 nicht mehr)
+- Fakten für „Über uns“: seit wann, Meisterbetrieb, Größe des Teams (bei Meisterbetrieb kommt die Berufsbezeichnung ins Impressum)
+- Echte Google-Bewertungen (wörtlich, mit gekürztem Namen) in `src/firma.json`
+- Vor dem Start: im STRATO-Kundenlogin prüfen, dass der Vertrag zur Auftragsverarbeitung abgeschlossen ist (Datenschutzerklärung nennt ihn)
 - Barwand im Original (Kamera-Datei): das Titelbild ist im Moment aus 893 px Breite mit KI (EDSR, detailtreu) auf das Doppelte vergrößert
 - Logo als Vektordatei (SVG, AI, EPS oder PDF) für ein gestochen scharfes Wasserzeichen
 - WordPress-Theme für den Start, damit Texte, Projekte und Blog selbst gepflegt werden können

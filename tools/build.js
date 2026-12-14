@@ -67,7 +67,8 @@ const business = () => ({
   image: PREVIEW + 'img/og.jpg',
   logo: PREVIEW + 'img/apple-touch-icon.png',
   address: { '@type': 'PostalAddress', streetAddress: firma.strasse, postalCode: firma.plz, addressLocality: firma.ort, addressCountry: 'DE' },
-  founder: firma.inhaber.map(name => ({ '@type': 'Person', name }))
+  founder: firma.inhaber.map(name => ({ '@type': 'Person', name })),
+  ...(firma.googleProfil ? { hasMap: firma.googleProfil, sameAs: [firma.googleProfil] } : {})
 });
 
 /* ---------- Rahmen: Kopf, Menü, Fußzeile ---------- */
@@ -229,16 +230,26 @@ const tiles = (p, list, cls = '') => `<div class="tiles${cls ? ' ' + cls : ''}">
 const refs = () => `<ul class="refs fade" aria-label="Referenzen">
       ${firma.referenzen.map(r => `<li>${esc(r)}</li>`).join('\n      ')}
     </ul>`;
+// Bewertung auf Google: Durchschnitt aus src/firma.json, verlinkt auf das Profil; Sterne anteilig gefüllt
+const rate = v => `<span class="rate" style="--v:${v}" aria-hidden="true"><span>${ic('star-solid').repeat(5)}</span><span class="on">${ic('star-solid').repeat(5)}</span></span>`;
+const googleRow = () => {
+  if (!firma.googleSterne || !firma.googleProfil) return '';
+  const v = String(firma.googleSterne).replace('.', ',');
+  return `<a class="row" href="${esc(firma.googleProfil)}" target="_blank" rel="noopener" aria-label="${v} von 5 Sternen bei Google, Bewertungen ansehen"><span class="ic score">${v}</span><div class="txt"><span class="small muted">Bewertung auf Google</span>${rate(firma.googleSterne)}</div>${GO}</a>`;
+};
 const refsSection = () => `  <section class="wrap">
     ${secHead('Referenzen')}
     <p class="muted lead">Eine Auswahl unserer Auftraggeber.</p>
-    ${refs()}
+    ${refs()}${googleRow() ? `
+    <div class="card list rating-card fade">
+      ${googleRow()}
+    </div>` : ''}
   </section>`;
 
 // Bewertungen: nur mit echten Daten aus src/firma.json
 function reviews() {
   if (!firma.bewertungen.length) return '';
-  const star = ic('star');
+  const star = ic('star-solid');
   return `  <section class="wrap">
     ${secHead('Das sagen unsere Kunden', firma.googleProfil ? [firma.googleProfil, 'Google'] : null)}
     <div class="reviews">
@@ -251,10 +262,10 @@ function reviews() {
   </section>`;
 }
 
-const contactRows = (p, extra = '') => `<div class="card list fade${extra}">
+const contactRows = (p, withRating = false) => `<div class="card list fade">
         <a class="row" href="tel:${firma.telefonLink}"><span class="ic">${ic('phone-call')}</span><div class="txt"><span class="small muted">Telefon</span><h3>${firma.telefon}</h3></div>${GO}</a>
         <a class="row" href="mailto:${firma.email}"><span class="ic">${ic('envelope')}</span><div class="txt"><span class="small muted">E-Mail</span><h3>${firma.email}</h3></div>${GO}</a>
-        <a class="row" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(`${firma.strasse}, ${firma.plz} ${firma.ort}`)}" target="_blank" rel="noopener"><span class="ic">${ic('map-marker')}</span><div class="txt"><span class="small muted">Werkstatt</span><h3>${esc(firma.strasse)}, ${esc(firma.ort)}</h3><span class="small muted">${esc(firma.zufahrt)}</span></div>${GO}</a>
+        <a class="row" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(`${firma.strasse}, ${firma.plz} ${firma.ort}`)}" target="_blank" rel="noopener"><span class="ic">${ic('map-marker')}</span><div class="txt"><span class="small muted">Werkstatt</span><h3>${esc(firma.strasse)}, ${esc(firma.ort)}</h3><span class="small muted">${esc(firma.zufahrt)}</span></div>${GO}</a>${withRating && googleRow() ? '\n        ' + googleRow() : ''}
       </div>`;
 
 const cta = (p, thema, h2 = 'Was dürfen wir für Sie bauen?', text = 'Erzählen Sie uns in drei kurzen Schritten von Ihrer Idee. Fotos helfen uns dabei.') =>
@@ -521,7 +532,7 @@ const crumbsB = [['Start', ''], ['Blog', 'blog/']];
 const fillImgs = (p, html) => html.replace(/<img src="\{\{img:([a-z0-9-]+)\}\}"/g, (_, base) => `<img ${bigAttrs(p, base, '(min-width:760px) 600px, calc(100vw - 32px)')}`);
 pages.push({
   path: 'blog/', nav: 'blog', title: 'Neues aus der Werkstatt',
-  desc: 'Ideen, Tipps und Einblicke aus der Schreinerei Märker & Metz in Velbert: Stauraum, Kita-Einrichtung, Küchen nach Maß.',
+  desc: 'Ideen, Tipps und Einblicke aus der Schreinerei Märker & Metz in Velbert: Stauraum, Küchen und Theken nach Maß, Podeste und Garderoben für Kitas.',
   crumbs: crumbsB,
   body: p => `${pageHead(p, crumbsB, 'Neues aus der Werkstatt', 'Ideen, Tipps und Einblicke aus unserer Schreinerei.')}
 
@@ -559,7 +570,7 @@ posts.forEach(b => {
     </article>
   </section>
 
-${ctaSection(p, b.kategorie === 'Kitas' ? 'kita' : b.kategorie === 'Küchen' ? 'kueche' : 'einbau')}
+${ctaSection(p, ({ Kitas: 'kita', Küchen: 'kueche', Gewerbe: 'gewerbe' })[b.kategorie] || 'einbau')}
 
   <section class="wrap">
     ${secHead('Weitere Beiträge', [p + 'blog/'])}
@@ -653,7 +664,7 @@ pages.push({
         </div>
       </form>
 
-      ${contactRows(p)}
+      ${contactRows(p, true)}
     </div>
   </section>`
 });
@@ -661,27 +672,24 @@ pages.push({
 // Impressum, Datenschutz
 function legal(slug, name, file, notice, desc) {
   const crumbs = [['Start', ''], [name, slug + '/']];
-  // Links aus der alten Seite ohne Ziel: Google-Links verlinken, nicht mehr bestehende OS-Plattform als Text
-  const html = read(file)
-    .replace(/<a>(https:\/\/ec\.europa\.eu\/consumers\/odr\/)<\/a>/g, '$1')
-    .replace(/<a>(https?:\/\/[^<]+)<\/a>/g, (_, u) => `<a href="${u.replace(/&amp;/g, '&').replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${u}</a>`);
+  const html = read(file);
   pages.push({
     path: slug + '/', nav: '', title: name, desc, crumbs,
     body: p => `${pageHead(p, crumbs, name, '')}
 
   <section class="wrap">
-    <div class="prose legal">
-      <div class="notice">${ic('document')}<p>${notice}</p></div>
+    <div class="prose legal">${notice ? `
+      <div class="notice">${ic('document')}<p>${notice}</p></div>` : ''}
       ${html}
     </div>
   </section>`
   });
 }
-legal('impressum', 'Impressum', 'src/rechtliches/impressum.html',
-  'Übernommen von der bisherigen Website. Wird vor dem Start geprüft und aktualisiert.',
-  'Impressum der Märker & Metz GbR, Kohlenstraße 25, 42555 Velbert.');
+legal('impressum', 'Impressum', 'src/rechtliches/impressum.html', '',
+  'Impressum der Märker & Metz GbR, Kohlenstraße 25, 42555 Velbert: Kontakt, Umsatzsteuer-ID und Angaben zum Handwerk.');
+// Hinweis nur in der Vorschau: Sie liegt bis zum Start bei GitHub Pages, die Erklärung gilt für maerker-metz.de
 legal('datenschutz', 'Datenschutz', 'src/rechtliches/datenschutz.html',
-  'Entwurf auf Grundlage der bisherigen Website. Wird vor dem Start rechtlich geprüft und an die neue Website angepasst.',
+  'Vorschau: Bis zum Start liegt diese Vorschau bei GitHub Pages (GitHub, Inc., USA) und dient nur der Abstimmung. Die Erklärung unten gilt für die Website maerker-metz.de.',
   'Datenschutzerklärung der Märker & Metz GbR in Velbert: welche Daten wir erheben, wofür wir sie nutzen und welche Rechte Sie haben.');
 
 /* ---------- Schreiben ---------- */
